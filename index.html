@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Red Flag Green Flag — Daily Corporate Game</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+body {
+background-color: #EEF2F7;
+background-image:
+radial-gradient(at 0% 0%, rgba(239, 68, 68, 0.08) 0px, transparent 48%),
+radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 46%),
+radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+background-size: 100% 100%, 100% 100%, 22px 22px;
+color: #0F172A;
+}
+.card-enter { animation: cardIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes cardIn {
+from { opacity: 0; transform: translateY(18px) scale(0.96); }
+to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.swipe-left { transform: translateX(-130%) rotate(-14deg) !important; opacity: 0 !important; transition: all 0.28s cubic-bezier(0.4, 0, 1, 1) !important; }
+.swipe-right { transform: translateX(130%) rotate(14deg) !important; opacity: 0 !important; transition: all 0.28s cubic-bezier(0.4, 0, 1, 1) !important; }
+.toast-pop { animation: toastIn 0.22s ease-out forwards; }
+@keyframes toastIn {
+from { opacity: 0; transform: translate(-50%, 12px) scale(0.96); }
+to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+.btn-press { transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease; }
+.btn-press:active { transform: scale(0.96); }
+.pulse-soft { animation: pulseSoft 2.4s ease-in-out infinite; }
+@keyframes pulseSoft {
+0%, 100% { transform: scale(1); }
+50% { transform: scale(1.04); }
+}
+.stamp-badge {
+pointer-events: none;
+transition: opacity 0.06s linear;
+}
+@keyframes shakeCard {
+0%, 100% { transform: translateX(0); }
+20% { transform: translateX(-9px) rotate(-1.5deg); }
+40% { transform: translateX(9px) rotate(1.5deg); }
+60% { transform: translateX(-6px) rotate(-1deg); }
+80% { transform: translateX(6px) rotate(1deg); }
+}
+.shake-card { animation: shakeCard 0.36s ease-in-out; }
+@keyframes floatUpPop {
+0% { opacity: 0; transform: translate(-50%, 12px) scale(0.7); }
+25% { opacity: 1; transform: translate(-50%, -18px) scale(1.12); }
+100% { opacity: 0; transform: translate(-50%, -72px) scale(0.95); }
+}
+.float-pop {
+position: fixed;
+left: 50%;
+top: 42%;
+z-index: 60;
+pointer-events: none;
+animation: floatUpPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.header-shine {
+background: linear-gradient(120deg, #020617 0%, #0F172A 45%, #1E1B4B 100%);
+}
+.card-top-accent {
+height: 5px;
+background: linear-gradient(90deg, #EF4444 0%, #F59E0B 50%, #10B981 100%);
+}
+.btn-3d-red {
+box-shadow: 0 5px 0 #BE123C, 0 12px 24px -6px rgba(244, 63, 94, 0.45);
+}
+.btn-3d-red:active {
+transform: translateY(3px) scale(0.98) !important;
+box-shadow: 0 2px 0 #BE123C, 0 6px 12px -4px rgba(244, 63, 94, 0.4);
+}
+.btn-3d-green {
+box-shadow: 0 5px 0 #047857, 0 12px 24px -6px rgba(16, 185, 129, 0.45);
+}
+.btn-3d-green:active {
+transform: translateY(3px) scale(0.98) !important;
+box-shadow: 0 2px 0 #047857, 0 6px 12px -4px rgba(16, 185, 129, 0.4);
+}
+.dot-live {
+animation: liveBlink 1.8s ease-in-out infinite;
+}
+@keyframes liveBlink {
+0%, 100% { opacity: 1; }
+50% { opacity: 0.45; }
+}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+<header class="header-shine text-white sticky top-0 z-30 border-b border-white/10 shadow-xl">
+<div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-10 h-10 rounded-2xl overflow-hidden shadow-lg shadow-emerald-500/15 ring-1 ring-white/20 shrink-0" title="Red Flag Green Flag">
+<svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Red Flag Green Flag Logo">
+<defs>
+<linearGradient id="rfRed" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#F43F5E"/>
+<stop offset="100%" stop-color="#DC2626"/>
+</linearGradient>
+<linearGradient id="rfGreen" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#10B981"/>
+<stop offset="100%" stop-color="#059669"/>
+</linearGradient>
+</defs>
+<polygon points="0,0 64,0 0,64" fill="url(#rfRed)"/>
+<polygon points="64,0 64,64 0,64" fill="url(#rfGreen)"/>
+<line x1="0" y1="64" x2="64" y2="0" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/>
+<rect x="13" y="12" width="3" height="22" rx="1.5" fill="#FFFFFF"/>
+<path d="M16 13 L31 18 L16 24 Z" fill="#FFFFFF"/>
+<rect x="35" y="30" width="3" height="22" rx="1.5" fill="#FFFFFF"/>
+<path d="M38 31 L53 36 L38 42 Z" fill="#FFFFFF"/>
+</svg>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<h1 class="text-sm sm:text-base font-black tracking-tight leading-tight truncate">
+<span class="text-rose-400">Red Flag</span> <span class="text-emerald-400">Green Flag</span>
+</h1>
+</div>
+<p class="text-[11px] text-slate-400 font-medium leading-tight truncate" id="dailyLabel">Challenge #1 • Daily Office Game</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<button id="headerConnectBtn" type="button" class="px-2.5 py-1.5 rounded-full bg-[#0A66C2] hover:bg-[#0959a8] text-white text-[11px] font-black flex items-center gap-1 btn-press shadow-sm" title="Connect LinkedIn profile">
+<span class="bg-white text-[#0A66C2] rounded px-1 leading-tight text-[9px] font-black">in</span>
+<span id="headerConnectLabel" class="hidden sm:inline">Connect</span>
+</button>
+<div class="flex items-center gap-1 bg-slate-900 border border-amber-500/30 px-2 py-1.5 rounded-full text-xs font-extrabold text-amber-400" title="Daily Streak">
+<span>🔥</span><span id="streakCount">0</span>
+</div>
+<button id="muteBtn" type="button" aria-label="Toggle sound" class="w-8 h-8 rounded-full bg-slate-900 border border-white/10 hover:bg-slate-800 flex items-center justify-center text-sm btn-press">
+🔊
+</button>
+</div>
+</div>
+<div class="max-w-xl mx-auto px-4 flex">
+<button id="tabGame" type="button" class="flex-1 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 border-red-500 text-white transition">
+🎮 Daily Game
+</button>
+<button id="tabBoard" type="button" class="flex-1 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
+🏅 Leaders
+</button>
+<button id="tabCalc" type="button" class="flex-1 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
+💸 Salary
+</button>
+<button id="tabStats" type="button" class="flex-1 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
+🏆 Stats
+</button>
+</div>
+</header>
+<main class="flex-1 max-w-xl w-full mx-auto px-4 py-4 sm:py-6 flex flex-col">
+<section id="viewGame" class="flex flex-col gap-3.5">
+<div class="flex flex-wrap items-center justify-between gap-2 bg-white/90 backdrop-blur-sm p-2 rounded-2xl shadow-sm border border-slate-200/80">
+<div class="flex items-center bg-slate-100 rounded-xl p-1 flex-1 min-w-[195px]">
+<button id="modeDesi" type="button" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm transition">
+🇵🇰 Desi Office
+</button>
+<button id="modeGlobal" type="button" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-extrabold text-slate-500 hover:text-slate-800 transition">
+🌍 Global Corp
+</button>
+</div>
+<button id="playTypeBtn" type="button" class="py-1.5 px-3 rounded-xl text-xs font-extrabold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200/70 btn-press shrink-0">
+♾️ Endless Mode
+</button>
+</div>
+<div id="hudBar" class="bg-white/95 rounded-2xl p-3.5 shadow-sm border border-slate-200/80 flex flex-col gap-2.5">
+<div class="flex items-center justify-between text-xs font-extrabold">
+<span class="flex items-center gap-1.5"><span id="moodAvatar" class="text-base leading-none" title="Your current office mood">😎</span><span id="roundLabel" class="text-slate-700">Scenario 1 of 5</span></span>
+<div class="flex items-center gap-1.5">
+<span id="timerPill" class="px-2 py-0.5 rounded-full text-[11px] font-black bg-sky-50 text-sky-700 border border-sky-200 tabular-nums">⏱️ 0.0s</span>
+<span id="comboPill" class="hidden px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-800">⚡ 2x</span>
+<span id="scoreLabel" class="text-slate-900 bg-slate-100 px-2.5 py-0.5 rounded-full tabular-nums">Score: 0</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5" id="progressDots">
+<div class="h-2 flex-1 rounded-full bg-slate-200"></div>
+<div class="h-2 flex-1 rounded-full bg-slate-200"></div>
+<div class="h-2 flex-1 rounded-full bg-slate-200"></div>
+<div class="h-2 flex-1 rounded-full bg-slate-200"></div>
+<div class="h-2 flex-1 rounded-full bg-slate-200"></div>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-0.5">
+<div>
+<div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+<span>💰 Salary Value</span><span id="salaryPct" class="text-slate-800">70%</span>
+</div>
+<div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+<div id="salaryBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 70%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+<span>🧠 Mental Peace</span><span id="peacePct" class="text-slate-800">75%</span>
+</div>
+<div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+<div id="peaceBar" class="h-full bg-sky-500 rounded-full transition-all duration-300" style="width: 75%"></div>
+</div>
+</div>
+</div>
+</div>
+<div id="playArea" class="flex flex-col gap-3">
+<div id="cardStackWrap" class="relative">
+<div class="absolute inset-x-3 -bottom-2 h-full bg-white/60 border border-slate-200/70 rounded-3xl shadow-sm pointer-events-none"></div>
+<div id="scenarioCard" class="relative bg-white rounded-3xl p-5 sm:p-6 shadow-xl shadow-slate-900/10 border-2 border-slate-200/90 card-enter select-none cursor-grab active:cursor-grabbing overflow-hidden" style="touch-action: pan-y;">
+<div class="card-top-accent absolute top-0 inset-x-0"></div>
+<div id="stampRed" class="stamp-badge absolute top-5 right-5 border-4 border-red-500 text-red-500 font-black text-sm sm:text-base px-3 py-1 rounded-xl rotate-12 opacity-0 bg-white/95 shadow-md">
+🚩 RED FLAG
+</div>
+<div id="stampGreen" class="stamp-badge absolute top-5 left-5 border-4 border-emerald-500 text-emerald-600 font-black text-sm sm:text-base px-3 py-1 rounded-xl -rotate-12 opacity-0 bg-white/95 shadow-md">
+✅ GREEN FLAG
+</div>
+<div class="flex items-center justify-between gap-2 mb-4">
+<span id="channelBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200/70">
+💬 WhatsApp • Friday 6:52 PM
+</span>
+<span id="packBadge" class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200/60 shrink-0">
+Daily #1
+</span>
+</div>
+<div class="flex items-center gap-3 mb-4">
+<div id="senderAvatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center text-2xl shrink-0 border border-slate-200 shadow-inner">
+👔
+</div>
+<div class="min-w-0">
+<div id="senderName" class="text-sm font-black text-slate-900 truncate">Tariq Sb (Line Manager)</div>
+<div id="senderContext" class="text-xs text-slate-500 font-semibold truncate">Weekend Start • Direct Message</div>
+</div>
+</div>
+<div class="relative bg-gradient-to-br from-slate-50 to-slate-100/90 border border-slate-200 rounded-2xl rounded-tl-md p-4 sm:p-5 shadow-inner">
+<p id="scenarioText" class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug tracking-tight">
+"Bhai bas 5 minute ki quick call ho sakti hai? Weekend se pehle ek urgent cheez discuss karni thi."
+</p>
+<div class="flex items-center justify-between mt-3 pt-2 border-t border-slate-200/70 text-[10px] font-bold text-slate-400">
+<span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dot-live"></span><span id="msgMetaLeft">Active now</span></span>
+<span id="msgMetaRight" class="text-sky-600">✓✓ Seen</span>
+</div>
+</div>
+<div class="flex items-center justify-center gap-2 text-[11px] text-slate-400 font-semibold mt-4">
+<span>← Drag left: Red Flag</span>
+<span class="text-slate-300">|</span>
+<span>Drag right: Green Flag →</span>
+</div>
+</div>
+</div>
+<div id="feedbackPanel" class="hidden rounded-3xl p-5 border-2 shadow-lg card-enter">
+<div class="flex items-center justify-between gap-2 mb-2.5">
+<div class="flex items-center gap-2">
+<span id="fbIcon" class="text-2xl">🎯</span>
+<span id="fbTitle" class="text-base sm:text-lg font-black tracking-tight">Spot On!</span>
+</div>
+<span id="fbBadge" class="text-[11px] font-black px-2.5 py-1 rounded-full shrink-0"></span>
+</div>
+<p id="fbTranslation" class="text-sm font-semibold text-slate-800 leading-relaxed mb-3"></p>
+<div class="bg-white/90 rounded-2xl p-3.5 text-xs text-slate-700 font-medium mb-4 border border-black/5 shadow-sm">
+<span class="font-black text-slate-900">💡 HR Pro Move:</span> <span id="fbProMove"></span>
+</div>
+<button id="nextBtn" type="button" class="w-full py-3.5 rounded-2xl bg-slate-950 hover:bg-slate-800 text-white font-black text-sm btn-press shadow-md">
+Next Scenario →
+</button>
+</div>
+<div id="decisionButtons" class="grid grid-cols-2 gap-3 pt-1">
+<button id="btnRed" type="button" class="py-4 px-4 rounded-2xl bg-gradient-to-b from-red-500 to-rose-600 hover:from-red-600 hover:to-rose-700 text-white font-black text-sm sm:text-base btn-3d-red flex items-center justify-center gap-2 transition">
+<span>🚩</span> Red Flag
+</button>
+<button id="btnGreen" type="button" class="py-4 px-4 rounded-2xl bg-gradient-to-b from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-black text-sm sm:text-base btn-3d-green flex items-center justify-center gap-2 transition">
+<span>✅</span> Green Flag
+</button>
+</div>
+<p class="text-[11px] text-center text-slate-400 font-medium hidden sm:block">
+Shortcuts: <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-slate-600 font-bold shadow-xs">←</kbd> or <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-slate-600 font-bold">A</kbd> Red Flag &nbsp;•&nbsp; <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-slate-600 font-bold">→</kbd> or <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-slate-600 font-bold">D</kbd> Green Flag
+</p>
+</div>
+<div id="resultScreen" class="hidden flex-col gap-4 card-enter">
+<div class="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white rounded-3xl p-5 sm:p-6 shadow-2xl border border-white/10 text-center relative overflow-hidden">
+<div class="absolute -top-20 -right-20 w-48 h-48 bg-red-500/15 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-20 -left-20 w-48 h-48 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative flex flex-col items-center">
+<div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider mb-3" id="resModeTag">
+Daily Challenge Complete
+</div>
+<div class="w-20 h-20 rounded-3xl bg-white/10 border border-white/15 flex items-center justify-center text-5xl mb-3 shadow-lg pulse-soft" id="resEmoji">🏆</div>
+<h2 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight" id="resArchetype">Certified HR Whisperer</h2>
+<p class="text-slate-300 text-xs sm:text-sm font-medium mt-1.5 max-w-sm mx-auto" id="resSub">You smell corporate nonsense from 2 miles away.</p>
+<div id="resRankPill" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/35 text-amber-200 text-xs font-black">
+🏅 Estimated Rank: #1 today
+</div>
+<div class="bg-white/5 backdrop-blur-sm border border-white/15 rounded-2xl p-4 my-4 w-full max-w-sm">
+<div class="text-[11px] font-extrabold text-slate-300 uppercase tracking-wider mb-2" id="resGridHeader">Red Flag Green Flag #1 • 4/5</div>
+<div class="text-3xl tracking-widest mb-3" id="resEmojiGrid">🟩🟩🟥🟩🟩</div>
+<div class="grid grid-cols-4 gap-2 pt-2.5 border-t border-white/10 text-[11px] font-bold">
+<div>
+<div class="text-slate-400">Time</div>
+<div class="text-indigo-300 text-sm font-black tabular-nums" id="resTime">12.4s</div>
+</div>
+<div>
+<div class="text-slate-400">Streak</div>
+<div class="text-amber-400 text-sm font-black">🔥 <span id="resStreak">1</span></div>
+</div>
+<div>
+<div class="text-slate-400">Salary</div>
+<div class="text-emerald-400 text-sm font-black" id="resSalary">80%</div>
+</div>
+<div>
+<div class="text-slate-400">Peace</div>
+<div class="text-sky-400 text-sm font-black" id="resPeace">85%</div>
+</div>
+</div>
+</div>
+<div id="nextDailyBox" class="text-[11px] font-bold text-slate-400 mb-4">
+⏰ Next Daily Challenge in <span id="countdownTimer" class="text-white font-black tabular-nums">--:--:--</span>
+</div>
+<div class="w-full max-w-sm bg-white/5 border border-white/15 rounded-2xl p-3.5 mb-3.5 text-left">
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="text-[11px] font-black text-sky-300 uppercase tracking-wider">🏅 Join Leaderboard (LinkedIn)</span>
+<button id="viewBoardFromResultBtn" type="button" class="text-[11px] font-extrabold text-amber-300 hover:text-amber-200">See Top Ranks →</button>
+</div>
+<div class="flex flex-col gap-2">
+<input id="playerNameInput" type="text" maxlength="28" placeholder="Your name (shown on card & board)" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-sky-400" />
+<div class="flex gap-2">
+<input id="playerLinkedInInput" type="url" placeholder="https://linkedin.com/in/your-profile" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-sky-400" />
+<button id="joinBoardBtn" type="button" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-black btn-press shrink-0">
+Save Rank
+</button>
+</div>
+</div>
+<p id="joinBoardMsg" class="text-[11px] font-bold text-emerald-300 mt-2 hidden"></p>
+</div>
+<div class="flex flex-col gap-2.5 w-full max-w-sm">
+<button id="directLinkedInBtn" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-[#0A66C2] to-sky-500 hover:from-[#0959a8] hover:to-sky-400 text-white font-black text-sm btn-press shadow-xl shadow-sky-500/30 flex items-center justify-center gap-2">
+<span class="bg-white text-[#0A66C2] font-black rounded px-1.5 py-0.5 text-[11px] leading-none">in</span>
+Share Directly on LinkedIn
+</button>
+<div class="grid grid-cols-2 gap-2.5">
+<button id="downloadCardBtn" type="button" class="py-3 px-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs btn-press shadow-lg shadow-amber-500/20 flex items-center justify-center gap-1">
+🖼️ Save Card PNG
+</button>
+<button id="shareWhatsAppBtn" type="button" class="py-3 px-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-black text-xs btn-press shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-1">
+💬 Share WhatsApp
+</button>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button id="copyLinkedInBtn" type="button" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 font-bold text-[11px] btn-press">
+📋 Copy Caption
+</button>
+<button id="nativeShareBtn" type="button" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 font-bold text-[11px] btn-press">
+📲 Share Card App
+</button>
+</div>
+</div>
+<button id="playAgainBtn" type="button" class="w-full max-w-sm mt-3 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 text-slate-200 font-extrabold text-xs sm:text-sm btn-press">
+♾️ Play Endless Mode (New Random Cards)
+</button>
+</div>
+</div>
+<div class="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm">
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="text-xs font-black text-slate-900">Ready-to-Post LinkedIn Caption Preview</span>
+<button id="copyCaptionSmallBtn" type="button" class="text-[11px] font-extrabold text-sky-600 hover:text-sky-700">Copy</button>
+</div>
+<pre id="linkedinPreview" class="text-[11px] sm:text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-2xl p-3 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+</div>
+<div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-3xl p-5 shadow-sm">
+<div class="flex items-start gap-3">
+<div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">💸</div>
+<div class="flex-1">
+<h3 class="text-sm sm:text-base font-black text-slate-900">Wait — is your real salary a Red Flag?</h3>
+<p class="text-xs text-slate-600 mt-1 leading-relaxed">
+Check your real compounded increment after inflation and grab a copy-paste counter-offer email in 10 seconds.
+</p>
+<button id="openCalcFromResult" type="button" class="mt-3 py-2.5 px-4 rounded-xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-extrabold btn-press">
+Open Salary Reality Check →
+</button>
+</div>
+</div>
+</div>
+<div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm">
+<h3 class="text-sm font-black text-slate-900">Join HR Connect Pakistan Community</h3>
+<p class="text-xs text-slate-500 mt-1">Daily verified jobs, free HR tools & courses on WhatsApp.</p>
+<a href="https://chat.whatsapp.com/CnzB0Po6YUS1SqVuC2EncO" target="_blank" rel="noopener" class="mt-3 block text-center px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-black">Join WhatsApp Community Free</a>
+<p id="leadMsg" class="text-[11px] font-bold text-emerald-600 mt-2 hidden"></p>
+</div>
+</div>
+</section>
+<section id="viewBoard" class="hidden flex-col gap-4">
+<div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200">
+<div class="flex items-start justify-between gap-2 mb-4">
+<div>
+<h2 class="text-lg font-black text-slate-900">🏅 Corporate Survival Leaderboard</h2>
+<p class="text-xs text-slate-500 font-medium">Ranked by <strong>Score → Fastest Time → Streak</strong></p>
+</div>
+<span class="px-2.5 py-1 rounded-full text-[10px] font-black bg-sky-50 text-sky-700 border border-sky-200 shrink-0" id="boardModeBadge">Daily #29</span>
+</div>
+<div class="flex items-center bg-slate-100 rounded-xl p-1 mb-4">
+<button id="boardFilterAll" type="button" class="flex-1 py-1.5 px-2 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm transition">All</button>
+<button id="boardFilterDesi" type="button" class="flex-1 py-1.5 px-2 rounded-lg text-xs font-extrabold text-slate-500 hover:text-slate-800 transition">🇵🇰 Desi</button>
+<button id="boardFilterGlobal" type="button" class="flex-1 py-1.5 px-2 rounded-lg text-xs font-extrabold text-slate-500 hover:text-slate-800 transition">🌍 Global</button>
+</div>
+<div id="leaderboardList" class="flex flex-col gap-2.5"></div>
+</div></section>
+<section id="viewCalc" class="hidden flex-col gap-4">
+<div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200">
+<div class="flex items-center justify-between gap-2 mb-4">
+<div>
+<h2 class="text-lg font-black text-slate-900">Salary Reality Check</h2>
+<p class="text-xs text-slate-500 font-medium">Real compounded math: is your hike actually a pay cut?</p>
+</div>
+<div class="flex bg-slate-100 rounded-xl p-1 shrink-0">
+<button id="currPKR" type="button" class="px-2.5 py-1 rounded-lg text-xs font-black bg-white shadow-sm text-slate-900">PKR</button>
+<button id="currUSD" type="button" class="px-2.5 py-1 rounded-lg text-xs font-black text-slate-500">USD</button>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<div>
+<label class="block text-xs font-bold text-slate-700 mb-1.5" for="calcSalary">Current Monthly Salary (<span id="currLabel">PKR</span>)</label>
+<input id="calcSalary" type="number" min="1000" step="1000" value="70000" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-300 text-base font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900" />
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-bold text-slate-700 mb-1.5" for="calcHike">Offered Hike (%)</label>
+<input id="calcHike" type="number" min="0" max="200" step="0.5" value="8" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-300 text-base font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900" />
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-700 mb-1.5" for="calcInflation">Est. Inflation (%)</label>
+<input id="calcInflation" type="number" min="0" max="100" step="0.5" value="12" class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-300 text-base font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900" />
+</div>
+</div>
+</div>
+</div>
+<div id="calcResult" class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 flex flex-col gap-4">
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-black uppercase tracking-wider text-slate-400">Live HR Verdict</span>
+<span id="calcVerdictBadge" class="px-3 py-1 rounded-full text-xs font-black bg-red-100 text-red-700">🚩 Disguised Pay Cut</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200">
+<div class="text-[11px] font-bold text-slate-500">New Paper Salary</div>
+<div id="calcNewPaper" class="text-lg font-black text-slate-900 mt-0.5 tabular-nums">PKR 75,600</div>
+</div>
+<div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200">
+<div class="text-[11px] font-bold text-slate-500">Real Value Change</div>
+<div id="calcRealGap" class="text-lg font-black text-red-600 mt-0.5 tabular-nums">-3.6% / yr</div>
+</div>
+</div>
+<div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5">
+<div class="flex justify-between text-[11px] font-bold text-slate-600">
+<span>Inflation-Adjusted Target</span>
+<span id="calcBreakeven" class="text-slate-900 tabular-nums">PKR 78,400</span>
+</div>
+<div class="h-3 bg-slate-200 rounded-full overflow-hidden">
+<div id="calcCompareBar" class="h-full bg-red-500 rounded-full transition-all duration-300" style="width: 65%"></div>
+</div>
+<div class="text-[11px] font-semibold text-slate-500" id="calcMonthlyLoss">Monthly purchasing power gap: -PKR 2,800/mo</div>
+</div>
+<p id="calcCommentary" class="text-sm text-slate-700 font-medium leading-relaxed"></p>
+<div class="bg-slate-950 text-slate-100 rounded-2xl p-4">
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="text-xs font-black text-amber-400">📝 Counter-Offer Email Script</span>
+<button id="copyScriptBtn" type="button" class="text-[11px] font-extrabold bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg btn-press">
+Copy
+</button>
+</div>
+<p id="calcScript" class="text-xs text-slate-200 leading-relaxed font-medium"></p>
+</div>
+<div class="border border-dashed border-amber-400 bg-amber-50 rounded-2xl p-4 flex items-center justify-between gap-3">
+<div>
+<div class="text-xs font-black text-slate-900">Full Salary Negotiation Kit</div>
+<div class="text-[11px] text-slate-600 mt-0.5">10 email scripts + ATS CV checklist on HR Connect Pakistan.</div>
+</div>
+<button id="upsellBtn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black shrink-0 btn-press">
+Preview Kit
+</button>
+</div>
+</div>
+</section>
+<section id="viewStats" class="hidden flex-col gap-4">
+<div class="bg-white rounded-3xl p-6 shadow-md border border-slate-200">
+<h2 class="text-lg font-black text-slate-900 mb-1">Your Corporate Stats</h2>
+<p class="text-xs text-slate-500 font-medium mb-5">Saved locally in your browser — no login required.</p>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+<div class="bg-slate-50 rounded-2xl p-3.5 text-center border border-slate-200">
+<div id="statPlayed" class="text-2xl font-black text-slate-900 tabular-nums">0</div>
+<div class="text-[11px] font-bold text-slate-500 mt-0.5">Rounds</div>
+</div>
+<div class="bg-slate-50 rounded-2xl p-3.5 text-center border border-slate-200">
+<div id="statAcc" class="text-2xl font-black text-emerald-600 tabular-nums">0%</div>
+<div class="text-[11px] font-bold text-slate-500 mt-0.5">Accuracy</div>
+</div>
+<div class="bg-slate-50 rounded-2xl p-3.5 text-center border border-slate-200">
+<div id="statStreak" class="text-2xl font-black text-amber-500 tabular-nums">0</div>
+<div class="text-[11px] font-bold text-slate-500 mt-0.5">Streak</div>
+</div>
+<div class="bg-slate-50 rounded-2xl p-3.5 text-center border border-slate-200">
+<div id="statBest" class="text-2xl font-black text-indigo-600 tabular-nums">0</div>
+<div class="text-[11px] font-bold text-slate-500 mt-0.5">Best Streak</div>
+</div>
+</div>
+<div class="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-2xl p-4 border border-emerald-200 mb-4">
+<div class="flex items-center justify-between gap-2 mb-1">
+<h3 class="text-xs font-black text-emerald-900">⚡ Auto-Pilot Daily Engine: ON</h3>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-200 text-emerald-900">Zero Maintenance</span>
+</div>
+<p class="text-[11px] text-emerald-800 font-medium leading-relaxed" id="autoPilotSummary">
+Curated scenarios + built-in infinite daily generator active. Every day brings a fresh mix automatically—no manual updates needed.
+</p>
+</div>
+<button id="resetStatsBtn" type="button" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-red-50 hover:text-red-600 text-slate-600 text-xs font-extrabold transition">
+Reset Local Stats
+</button>
+</div>
+</section>
+</main>
+<footer class="max-w-xl w-full mx-auto px-4 pb-6 pt-2 text-center text-[11px] text-slate-400 font-semibold">
+Red Flag Green Flag • Made for corporate survivors • Created by <span class="text-slate-600">Awais Minhas</span> 🚩
+</footer>
+<div id="profileModal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+<div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 card-enter">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="bg-[#0A66C2] text-white font-black rounded px-1.5 py-0.5 text-xs">in</span>
+<h3 class="text-base font-black text-slate-900">Connect Your LinkedIn</h3>
+</div>
+<button id="closeProfileModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">✕</button>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed mb-4">
+Save your name and LinkedIn profile once—your score, streak, and clickable <span class="font-bold text-[#0A66C2]">in</span> badge will automatically appear on the leaderboard and PNG scorecard.
+</p>
+<form id="profileForm" class="flex flex-col gap-3">
+<div>
+<label class="block text-[11px] font-bold text-slate-700 mb-1" for="modalNameInput">Full Name</label>
+<input id="modalNameInput" type="text" required maxlength="28" placeholder="e.g. Awais Minhas" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0A66C2]" />
+</div>
+<div>
+<label class="block text-[11px] font-bold text-slate-700 mb-1" for="modalLinkedInInput">LinkedIn Profile URL</label>
+<input id="modalLinkedInInput" type="url" placeholder="https://www.linkedin.com/in/your-name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0A66C2]" />
+</div>
+<button type="submit" class="w-full py-3 rounded-2xl bg-[#0A66C2] hover:bg-[#0959a8] text-white text-xs sm:text-sm font-black btn-press shadow-md">
+Save & Connect Profile
+</button>
+</form>
+</div>
+</div>
+<div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-950 text-white px-4 py-2.5 rounded-2xl text-xs font-extrabold shadow-2xl border border-white/10 z-50 toast-pop whitespace-nowrap">
+Copied!
+</div>
+<div id="kitModal" class="hidden fixed inset-0 bg-slate-950/65 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+<div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 card-enter">
+<div class="flex items-center justify-between mb-3">
+<span class="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full">Free HR Tools</span>
+<button id="closeModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">✕</button>
+</div>
+<h3 class="text-lg font-black text-slate-900 mb-1">Full Salary Negotiation Kit</h3>
+<p class="text-xs text-slate-600 leading-relaxed mb-4">
+Salary negotiation scripts, ATS CV maker aur free HR courses HR Connect Pakistan par milenge.
+</p>
+<div class="bg-slate-50 rounded-2xl p-3.5 text-xs text-slate-700 space-y-1.5 font-semibold mb-4 border border-slate-200">
+<div>✅ 10 Proven Salary Counter-Offer Emails</div>
+<div>✅ HR Expected-CTC Answer Cheat Sheet</div>
+<div>✅ ATS-Friendly Resume Action Verbs</div>
+</div>
+<a href="https://hrconnectpakistan.online/" target="_blank" rel="noopener" class="block text-center w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black">Open Free HR Tools →</a>
+</div>
+</div>
+<script>
+// ---------- Data: Desi / PK Office (14) & Global Corporate (12) ----------
+const SCENARIOS = {
+desi: [
+{
+channel: "💬 WhatsApp • Friday 6:52 PM", channelType: "wa", avatar: "👔",
+sender: "Tariq Sb (Line Manager)", context: "Weekend Start • Direct Message",
+text: "\"Bhai bas 5 minute ki quick call ho sakti hai? Weekend se pehle ek urgent cheez discuss karni thi.\"",
+answer: "red",
+translation: "Yeh 5 minute ki call nahi hoti—yeh 45 minute ka lecture hota hai jiska end Sunday ko Excel sheet bhejne par hota hai.",
+proMove: "Reply politely: 'I'm wrapping up for the day—please drop the note on email/WhatsApp and I'll prioritize it first thing Monday morning!'",
+salaryDelta: 0, peaceDelta: -18
+},
+{
+channel: "📧 Email • HR Department", channelType: "mail", avatar: "🧾",
+sender: "HR Operations", context: "Appraisal Season • Notice",
+text: "\"Is saal company ke targets tight hain, is liye increment ki jagah aap sab ke liye Grand Pizza Party rakhi gayi hai!\"",
+answer: "red",
+translation: "Inflation double digit mein gayi aur reward mila 2 slice fajita pizza aur ek warm soft drink.",
+proMove: "Smile, eat the pizza, and calmly ask for a written date for your next compensation review—while updating your CV.",
+salaryDelta: -20, peaceDelta: -12
+},
+{
+channel: "💬 WhatsApp • Day 1 Welcome", channelType: "wa", avatar: "🧑‍💼",
+sender: "Sana (Team Manager)", context: "First Day • Office Time",
+text: "\"Welcome to the team! Office time 9 se 6 hai. 6 baje ke baad koi office WhatsApp ya call nahi aayegi—ghar jao sukoon se.\"",
+answer: "green",
+translation: "Rare Pakistani corporate unicorn! Clear expectations + respected boundaries = high retention.",
+proMove: "Match that energy with strong ownership during work hours and communicate blockers early.",
+salaryDelta: 12, peaceDelta: 18
+},
+{
+channel: "🗣️ Interview Room • HR Round", channelType: "meet", avatar: "🧐",
+sender: "Senior HR Officer", context: "Final Negotiation",
+text: "\"We are like a family here. Salary ka kya hai, aap bas growth par focus karein.\"",
+answer: "red",
+translation: "'Family' ka matlab hota hai unpaid overtime, zero boundaries, aur jab salary barhane ka bolo to emotional blackmail.",
+proMove: "Say: 'I value a supportive culture! Could you share the fixed salary band and performance review structure for this role?'",
+salaryDelta: -15, peaceDelta: -15
+},
+{
+channel: "📄 Offer Letter • Email", channelType: "mail", avatar: "✨",
+sender: "Talent Acquisition", context: "Written Offer",
+text: "\"Yeh aapka written offer hai: exact Gross aur Net (take-home) salary, medical, paid leaves, aur 6 mahine baad review date sab clear likha hai.\"",
+answer: "green",
+translation: "Transparent paperwork means no nasty surprises on your first payday.",
+proMove: "Read every clause once, confirm the start date and reporting line, then celebrate!",
+salaryDelta: 15, peaceDelta: 15
+},
+{
+channel: "💬 WhatsApp Group • Sunday 10:15 PM", channelType: "wa", avatar: "🔥",
+sender: "Boss (Office Official Group)", context: "Group Message • @All",
+text: "\"Dear Team, kal subah 9 baje urgent client presentation hai. Kindly confirm tonight who is updating slides.\"",
+answer: "red",
+translation: "Poor planning from leadership magically becomes your Sunday night emergency.",
+proMove: "Unless it's a true production outage, avoid normalizing late-night ping culture every week.",
+salaryDelta: 0, peaceDelta: -20
+},
+{
+channel: "📞 Phone Call • Recruiter", channelType: "meet", avatar: "🎧",
+sender: "External Recruiter", context: "First Screening Call",
+text: "\"Role ka budget PKR 150K–180K hai. Aap bataiye kya aap is range mein comfortable hain?\"",
+answer: "green",
+translation: "Recruiter ne pehli hi call mein budget bata diya—time waste nahi hua aur transparency full hai.",
+proMove: "Anchor near the upper end of the range backed by 1–2 measurable wins from your past role.",
+salaryDelta: 18, peaceDelta: 10
+},
+{
+channel: "🗣️ Cabin Meeting • Boss", channelType: "meet", avatar: "☕",
+sender: "Department Head", context: "Post-Probation",
+text: "\"Tumhara kaam acha hai, is liye next quarter se Ali ka kaam bhi tum sambhal lo. Designation aur salary baad mein dekhenge.\"",
+answer: "red",
+translation: "Promotion without title or pay = double workload for the same chai-pani.",
+proMove: "Ask: 'I'm glad to take on extra scope. Let's put the revised role title and compensation adjustment in writing.'",
+salaryDelta: -18, peaceDelta: -15
+},
+{
+channel: "📧 HR Notice • Email", channelType: "mail", avatar: "🌟",
+sender: "HR Department", context: "Eid Bonus Update",
+text: "\"Eid bonus aur quarterly bonus ab written targets par milega—koi sifarish ya mood nahi, har bande ka record clear hoga.\"",
+answer: "green",
+translation: "Clear KPIs beat 'boss ka mood' every single time.",
+proMove: "Keep a monthly doc of your wins tied directly to those KPIs so appraisal day is effortless.",
+salaryDelta: 15, peaceDelta: 12
+},
+{
+channel: "💬 HR Chat • Onboarding", channelType: "wa", avatar: "🕵️",
+sender: "HR Coordinator", context: "Document Request",
+text: "\"Original degree, CNIC original, aur 3 months ka experience lock bond sign karein tabhi interview final hoga.\"",
+answer: "red",
+translation: "Holding original documents hostage is a massive compliance and trust red flag.",
+proMove: "Politely offer attested photocopies instead—never hand over original degrees or CNIC.",
+salaryDelta: -10, peaceDelta: -22
+},
+{
+channel: "💬 WhatsApp • Sick Leave", channelType: "wa", avatar: "🤒",
+sender: "Team Lead", context: "Monday 9:20 AM",
+text: "\"Get well soon! Laptop off rakho, aaj ka client followup main khud dekh loon ga. Aaram karo.\"",
+answer: "green",
+translation: "A manager who covers for you when you're sick builds loyalty no pizza party ever could.",
+proMove: "Send a crisp 2-line handover note if you can, rest fully, and return with appreciation.",
+salaryDelta: 10, peaceDelta: 20
+},
+{
+channel: "📧 HR Memo • Attendance", channelType: "mail", avatar: "⏰",
+sender: "Admin & HR", context: "Office Policy",
+text: "\"3 dafa 9:05 AM par aane par 1 full day ki salary deduct hogi. Evening 8 PM tak rukna company spirit hai.\"",
+answer: "red",
+translation: "One-way discipline: seconds count when you arrive, hours vanish when you stay late.",
+proMove: "Track your overtime hours factually and consider whether the culture respects output or just chair time.",
+salaryDelta: -16, peaceDelta: -16
+},
+{
+channel: "🗣️ Exit / Review Chat", channelType: "meet", avatar: "💼",
+sender: "HR Business Partner", context: "Career Growth Check-in",
+text: "\"Aapko kaunsa skill ya course seekhna hai is quarter? Company PKR 50,000 learning budget sponsor karegi.\"",
+answer: "green",
+translation: "Investing in your growth means they want to keep you long-term, not just squeeze output.",
+proMove: "Pick a high-ROI skill (AI, analytics, leadership) that boosts both your role and market value.",
+salaryDelta: 16, peaceDelta: 14
+},
+{
+channel: "💬 WhatsApp • Salary Day", channelType: "wa", avatar: "💸",
+sender: "Accounts Dept", context: "5th of the Month",
+text: "\"Salary thori late hogi, boss London gaye hain. Next Tuesday tak check kar lein.\"",
+answer: "red",
+translation: "Late salary = cashflow stress or zero respect for employees' rent, bills, and EMIs.",
+proMove: "Keep a 3-month emergency buffer and discreetly explore financially stable employers.",
+salaryDelta: -20, peaceDelta: -18
+},
+{
+channel: "🎙️ WhatsApp Voice Note • 11:10 PM", channelType: "wa", avatar: "🗣️",
+sender: "CEO (Direct DM)", context: "4-minute 32-sec voice note",
+text: "\"Beta, ek idea aaya hai—kal subah tak poori strategy aur budget ready kar do. Baqi subah office mein dekh lenge.\"",
+answer: "red",
+translation: "Late-night brainstorm voice notes mean zero process, moving goalposts, and guaranteed burnout.",
+proMove: "Reply warmly the next morning with a short agenda so urgent ideas don't silently become midnight assignments.",
+salaryDelta: -8, peaceDelta: -20
+},
+{
+channel: "📧 HR Offer • Internship Mail", channelType: "mail", avatar: "🎓",
+sender: "Talent Team", context: "3-Month 'Opportunity'",
+text: "\"Yeh unpaid internship hai, par aapko real corporate exposure aur certificate milega. Kaam full-time 9-to-6 hoga!\"",
+answer: "red",
+translation: "Exposure se bijli ka bill ya hostel rent pay nahi hota. Full-time kaam ka stipend/pay banta hai.",
+proMove: "Always ask upfront: 'Is there a stipend for transport/lunch, and what's the written conversion criteria?'",
+salaryDelta: -22, peaceDelta: -14
+},
+{
+channel: "💬 WhatsApp Group • Office Update", channelType: "wa", avatar: "🤖",
+sender: "Manager (Office Group)", context: "New Office Rule",
+text: "\"Kaam asaan karne ke liye AI tools (jaise ChatGPT/Gemini) use kar sakte ho—company khud paid account le kar de rahi hai.\"",
+answer: "green",
+translation: "Forward-thinking leadership! AI ko dar banane ke bajaye employee leverage banana real green flag hai.",
+proMove: "Master those tools fast and document the hours you save—instant ammo for your next appraisal.",
+salaryDelta: 16, peaceDelta: 16
+},
+{
+channel: "🗣️ Interview Room • Final Round", channelType: "meet", avatar: "📉",
+sender: "Hiring Manager", context: "Salary Discussion",
+text: "\"Aapki pichli salary 60K thi na? Market rate chhorain, hum company policy ke mutabiq sirf 15% jump (69K) de sakte hain.\"",
+answer: "red",
+translation: "Past paycheck par pricing lagana aapki current value aur role scope ko ignore karna hai.",
+proMove: "Pivot cleanly: 'My previous salary reflects my past scope. For this role's responsibilities, I'm targeting the market band.'",
+salaryDelta: -18, peaceDelta: -12
+},
+{
+channel: "📄 HR Portal • Benefits Note", channelType: "mail", avatar: "🏥",
+sender: "HR Benefits", context: "Joining Kit",
+text: "\"Full medical insurance day-1 se active hai (parents included!), EOBI/PF matched, aur fuel allowance written policy mein hai.\"",
+answer: "green",
+translation: "Solid, documented benefits package—especially parents' medical—is a huge real-world Pakistan green flag.",
+proMove: "Calculate the total value of medical + PF + allowances before comparing competing offers.",
+salaryDelta: 18, peaceDelta: 16
+},
+{
+channel: "💬 LinkedIn DM • Recruiter", channelType: "wa", avatar: "👻",
+sender: "Agency Recruiter", context: "After 4 Interviews & 1 Task",
+text: "\"Sorry, we're keeping the role on hold—by the way, can you send the editable Canva/Excel file from your test task?\"",
+answer: "red",
+translation: "Ghosting after 4 rounds AND asking for editable files = straight-up free idea harvesting.",
+proMove: "Always submit view-only PDFs or watermarked previews during unpaid interview tasks.",
+salaryDelta: -12, peaceDelta: -20
+}
+],
+global: [
+{
+channel: "💬 Slack • Friday 4:58 PM", channelType: "slack", avatar: "🫡",
+sender: "Jordan (VP of Growth)", context: "DM • End of Week",
+text: "\"Got a quick sec to jump on a huddle? Totally optional—just wanted to bounce an urgent idea for Monday's board deck.\"",
+answer: "red",
+translation: "When a VP says 'totally optional' at 4:58 PM on Friday, it's never optional.",
+proMove: "Reply: 'Happy to review async! Drop the bullets here and I'll have a polished draft ready Monday morning.'",
+salaryDelta: 0, peaceDelta: -16
+},
+{
+channel: "📧 Job Posting • LinkedIn", channelType: "mail", avatar: "🚀",
+sender: "HyperGrowth AI Startup", context: "Careers Page",
+text: "\"We offer Unlimited PTO, a fast-paced rockstar culture, and equity that will be worth millions soon!\"",
+answer: "red",
+translation: "Code for: you'll feel guilty taking 4 days off, burn out in 9 months, and base pay is below market.",
+proMove: "Ask current employees on LinkedIn how many PTO days they actually took last year.",
+salaryDelta: -18, peaceDelta: -15
+},
+{
+channel: "📧 Offer Email • People Ops", channelType: "mail", avatar: "✅",
+sender: "Maya (Talent Partner)", context: "First Screening Invite",
+text: "\"Compensation band for this role is $95K–$115K base + bonus. Here are the exact 3 interview stages and timeline.\"",
+answer: "green",
+translation: "Respect for your time + clear band upfront = mature hiring team.",
+proMove: "Prepare tailored impact metrics matching the upper band before stage 1.",
+salaryDelta: 18, peaceDelta: 14
+},
+{
+channel: "🗓️ Calendar Invite • Manager", channelType: "meet", avatar: "📅",
+sender: "Alex (Engineering Manager)", context: "Weekly 1:1",
+text: "\"Let's keep our 1:1 focused on your blockers, career growth, and what I can take off your plate—not status updates.\"",
+answer: "green",
+translation: "A manager who actually manages instead of micromanaging. Gold standard.",
+proMove: "Bring a short shared doc with 2 growth goals and 1 honest blocker each week.",
+salaryDelta: 12, peaceDelta: 20
+},
+{
+channel: "💬 Slack • Public Channel", channelType: "slack", avatar: "😬",
+sender: "Director of Operations", context: "#general • 9:00 AM",
+text: "\"Due to 'market optimization,' we are eliminating your role's bonus—but giving everyone a free 1-year meditation app!\"",
+answer: "red",
+translation: "Taking away your rent money and giving you breathing exercises to cope with it.",
+proMove: "Use the meditation app to stay calm while interviewing elsewhere.",
+salaryDelta: -20, peaceDelta: -14
+},
+{
+channel: "📧 Performance Review • HR", channelType: "mail", avatar: "📈",
+sender: "People Team", context: "Annual Cycle",
+text: "\"You exceeded expectations this year! Unfortunately, the promotion freeze means your reward is 'expanded visibility.'\"",
+answer: "red",
+translation: "'Visibility' doesn't pay groceries. That's a polite way of saying 'more work, same paycheck.'",
+proMove: "Ask for a firm timeline, written milestones, and an interim market-rate adjustment.",
+salaryDelta: -15, peaceDelta: -15
+},
+{
+channel: "💬 Async Loom • Team Lead", channelType: "slack", avatar: "🎥",
+sender: "Priya (Product Lead)", context: "Remote Team Update",
+text: "\"Replaced our daily 30-min standup with a quick async Slack update. Enjoy the extra 2.5 hours of focus time every week!\"",
+answer: "green",
+translation: "Leadership that respects deep work instead of performing productivity in meetings.",
+proMove: "Keep your async updates crisp (Yesterday / Today / Blockers) so the trust stays high.",
+salaryDelta: 10, peaceDelta: 18
+},
+{
+channel: "📧 Interview Task • Hiring Team", channelType: "mail", avatar: "🧪",
+sender: "Growth Marketing Lead", context: "Stage 2 Assessment",
+text: "\"Please build a complete 90-day Q1 marketing strategy with ad copy, budget allocation, and competitor deck before we discuss pay.\"",
+answer: "red",
+translation: "That's not an assessment—that's free consulting labor disguised as an interview.",
+proMove: "Offer a 30-minute walkthrough of a past case study instead, or ask for a paid trial.",
+salaryDelta: -12, peaceDelta: -18
+},
+{
+channel: "💬 Slack • Feedback", channelType: "slack", avatar: "👏",
+sender: "Sarah (Head of Design)", context: "#wins • Public Channel",
+text: "\"Huge shoutout to the junior designer for leading this redesign—credit goes straight to them in front of the CEO!\"",
+answer: "green",
+translation: "Leaders who pass credit downward and take blame upward are worth staying for.",
+proMove: "Screenshot wins like this in your brag doc for promotion season.",
+salaryDelta: 12, peaceDelta: 18
+},
+{
+channel: "📧 HR Email • RTO Notice", channelType: "mail", avatar: "🏢",
+sender: "Executive Leadership", context: "Company-Wide Policy",
+text: "\"We're mandating 5 days in-office for 'collaboration'—even though your entire team lives in 3 different countries.\"",
+answer: "red",
+translation: "Sitting in traffic just to join the exact same Zoom calls from a louder desk.",
+proMove: "Propose a measurable hybrid pilot or check remote-first options in your niche.",
+salaryDelta: -10, peaceDelta: -18
+},
+{
+channel: "📄 Offer Clause • Contract", channelType: "mail", avatar: "🧾",
+sender: "Legal & People Ops", context: "Remote Agreement",
+text: "\"Includes a $1,200 home-office stipend, paid mental-health days, and an annual inflation adjustment clause.\"",
+answer: "green",
+translation: "Built-in inflation protection and wellness support—real adulting in corporate form.",
+proMove: "Double-check vesting/repayment clauses, then sign with confidence.",
+salaryDelta: 18, peaceDelta: 18
+},
+{
+channel: "💬 Slack • Sunday Night", channelType: "slack", avatar: "🔔",
+sender: "Founder", context: "#random • 11:40 PM",
+text: "\"Just a heads-up: I judge commitment by green Slack dots at 9 PM. Let's crush Q4!\"",
+answer: "red",
+translation: "Rewarding performative busyness instead of actual results. Burnout guaranteed.",
+proMove: "Set your working hours clearly in Slack and start quietly checking healthier teams.",
+salaryDelta: -12, peaceDelta: -22
+},
+{
+channel: "📧 HR Email • AI Screening", channelType: "mail", avatar: "🤖",
+sender: "Talent Ops", context: "Application Auto-Reply",
+text: "\"We're excited to learn about you! Please record a 15-minute one-way video interview with our AI bot—no human available.\"",
+answer: "red",
+translation: "They won't spend 15 minutes with you, yet expect you to pitch to a silent webcam.",
+proMove: "Great for high-volume screening, weak for senior roles—weigh how much you truly want the company.",
+salaryDelta: -6, peaceDelta: -16
+},
+{
+channel: "💬 Slack • Scope Change", channelType: "slack", avatar: "🧩",
+sender: "VP of Operations", context: "DM • Monday 9:05 AM",
+text: "\"Since we replaced two junior roles with AI tools, you'll now own their workflows too—same title and pay for now.\"",
+answer: "red",
+translation: "AI boosted company margins, and your reward was doing 3 jobs for 1 paycheck.",
+proMove: "Quantify the cost savings from your new AI-driven output and formally request a compensation re-banding.",
+salaryDelta: -18, peaceDelta: -18
+},
+{
+channel: "📧 Remote Offer • HR", channelType: "mail", avatar: "🌎",
+sender: "People Ops Lead", context: "Location-Agnostic Pay",
+text: "\"We pay based on role impact, not your zip code—same fair global band whether you work from Lahore, London, or Lisbon.\"",
+answer: "green",
+translation: "Output-based global pay instead of 'you live in a cheaper country, take 60% less.' Pure green flag.",
+proMove: "Highlight global-level communication and async delivery habits to stand out in these teams.",
+salaryDelta: 22, peaceDelta: 18
+},
+{
+channel: "🗓️ All-Hands • Leadership Q&A", channelType: "meet", avatar: "📢",
+sender: "CEO", context: "Quarterly Town Hall",
+text: "\"Revenue is down 8% this quarter, so leadership is taking a 20% bonus cut first—no layoffs and team bonuses stay protected.\"",
+answer: "green",
+translation: "Executives absorbing the hit before cutting junior staff = rare, real accountability.",
+proMove: "This is the kind of culture worth investing long-term energy and referrals into.",
+salaryDelta: 14, peaceDelta: 20
+},
+{
+channel: "📧 Calendar • Mystery Invite", channelType: "meet", avatar: "😰",
+sender: "HR + Manager", context: "Today at 4:45 PM (No Agenda)",
+text: "\"Subject: Quick Sync (HR added as optional).\"",
+answer: "red",
+translation: "A sudden 4:45 PM 'Quick Sync' with HR silently attached and zero agenda sends every pulse to 160 BPM.",
+proMove: "Save copies of your personal performance wins and contacts early, and stay calm & professional in the call.",
+salaryDelta: -15, peaceDelta: -22
+},
+{
+channel: "💬 Slack • Onboarding Buddy", channelType: "slack", avatar: "🤝",
+sender: "Team Lead", context: "Week 1 Check-in",
+text: "\"No expectation to ship anything big in your first 30 days. Focus on learning the context, meeting the team, and asking questions.\"",
+answer: "green",
+translation: "Realistic ramp-up time proves they hire thoughtfully instead of throwing people into fire.",
+proMove: "Take notes on quick friction points during onboarding—they make awesome Week-4 wins.",
+salaryDelta: 12, peaceDelta: 18
+}
+]
+};
+// ---------- OPTIONAL: Live Google Sheet Auto-Sync (Paste published CSV URL when hosted) ----------
+const LIVE_SHEET_CSV_URL = ""; // e.g. "https://docs.google.com/spreadsheets/d/e/YOUR_ID/pub?output=csv"
+const SHEET_CACHE_KEY = "redflag_hr_sheet_cache_v1";
+// ---------- BUILT-IN AUTO-PILOT SCENARIO GENERATOR (Infinite Fresh Daily Content) ----------
+const AUTO_PARTS = {
+desi: {
+red: {
+channels: [
+{ channel: "💬 WhatsApp • Friday 7:20 PM", type: "wa", avatar: "👔" },
+{ channel: "🎙️ WhatsApp Voice Note • 10:45 PM", type: "wa", avatar: "🗣️" },
+{ channel: "📧 HR Memo • Appraisal Week", type: "mail", avatar: "🧾" },
+{ channel: "🗣️ Cabin Call • Line Manager", type: "meet", avatar: "☕" },
+{ channel: "💬 Office Group • Sunday 9:30 PM", type: "wa", avatar: "🔥" }
+],
+senders: [
+{ sender: "Department Head", ctx: "Urgent Ping" },
+{ sender: "HR Operations", ctx: "Policy Update" },
+{ sender: "Senior Manager", ctx: "Direct Message" },
+{ sender: "Accounts & Admin", ctx: "Notice" }
+],
+templates: [
+{
+text: "Is mahine budget tight hai, is liye overtime ke paison ki jagah office group mein 'Best Employee' ki photo share hogi!",
+tr: "Shoutout se grocery ya bike ka petrol nahi bharwata. Recognition pay ka substitute nahi hoti.",
+pro: "Politely ask for a written date when monetary incentives will be reviewed alongside your metrics."
+},
+{
+text: "Laptop ghar le jao—Saturday ko 2-3 ghante client sheet dekh lena, family time bhi manage ho jayega.",
+tr: "Weekend work ko 'casual favor' keh kar normalize karna slow burnout ki sab se badi nishani hai.",
+pro: "Offer a clear Monday 10 AM delivery slot unless it is a genuine live client outage."
+},
+{
+text: "Notice period 2 months ka hai, par agar hum aaj relieve karein to salary deduction policy apply hogi.",
+tr: "One-sided exit rules prove company respect sirf jab tak aap unke liye kaam kar rahe hain.",
+pro: "Always keep a signed copy of your offer letter and confirm notice clauses before resigning."
+},
+{
+text: "Promotion abhi freeze hai, lekin title mein 'Acting Lead' laga dete hain—kaam aur accountability full hogi!",
+tr: "Full lead ka stress, zero lead ki salary. Yeh 'exposure trap' har corporate mein chalta hai.",
+pro: "Request a written review milestone (e.g., 90 days) tying the title directly to a compensation band."
+},
+{
+text: "Subah 9:01 par biometric late mark hoga, lekin raat 8 baje jaana team loyalty samjha jata hai.",
+tr: "Clock-watching at arrival with unlimited unpaid staying at departure is pure micromanagement.",
+pro: "Focus on measurable weekly outputs and track extra hours factually during appraisal talks."
+},
+{
+text: "Naye banday ka budget tumhari salary se 35% zyada hai, par tum purane ho is liye tumhara 8% increment final hai.",
+tr: "Purane employee ke sath yehi hota hai—naye bande ko zyada salary milti hai, aur loyal bande ko sirf 8%!",
+pro: "Bring current market salary bands to your review and ask calmly for an internal equity adjustment."
+}
+]
+},
+green: {
+channels: [
+{ channel: "💬 WhatsApp • Monday 9:15 AM", type: "wa", avatar: "🧑‍💼" },
+{ channel: "📧 HR Notice • Email", type: "mail", avatar: "🌟" },
+{ channel: "🗣️ Office Meeting • Manager", type: "meet", avatar: "📅" },
+{ channel: "📄 Policy Update • People Ops", type: "mail", avatar: "✨" }
+],
+senders: [
+{ sender: "HR Department", ctx: "Official Notice" },
+{ sender: "Team Lead", ctx: "Weekly Sync" },
+{ sender: "HR Business Partner", ctx: "Growth Check-in" }
+],
+templates: [
+{
+text: "Ramzan aur Eid par flexible timings + early off written policy mein confirm kar diya gaya hai—no approval drama.",
+tr: "Clear, respectful festival policies save everyone stress and build massive team goodwill.",
+pro: "Plan deliverables ahead of peak holidays so flexible hours keep working smoothly for everyone."
+},
+{
+text: "Saturday ko jo extra office aana para tha, uske badle aap ko 2 paid extra chhuttiyan (off) mil gayi hain—jab marzi le lo.",
+tr: "Time respected with actual paid recovery days—not just 'thanks team!' messages.",
+pro: "Actually take those comp-off days instead of letting them silently expire."
+},
+{
+text: "Har 6 mahine baad aapke saath baith kar clear bataya jayega ke promotion aur salary increase ke liye kya target achieve karna hai.",
+tr: "Transparent progression removes office politics and rewards real performance.",
+pro: "Keep a simple 'Wins Doc' each month so every review conversation is backed by proof."
+},
+{
+text: "Petrol aur mobile/internet allowance ab bina slips jama karwaye har mahine salary ke saath seedha account mein aayega.",
+tr: "Practical support that lowers everyday friction instead of making employees chase receipts.",
+pro: "Include recurring allowances when comparing total compensation across job offers."
+}
+]
+}
+},
+global: {
+red: {
+channels: [
+{ channel: "💬 Slack • Friday 5:02 PM", type: "slack", avatar: "😬" },
+{ channel: "📧 People Team • Policy Memo", type: "mail", avatar: "🏢" },
+{ channel: "🗓️ Calendar • Last-Minute Sync", type: "meet", avatar: "😰" },
+{ channel: "📧 Recruiter • Stage 3 Email", type: "mail", avatar: "🧪" }
+],
+senders: [
+{ sender: "VP of Operations", ctx: "Priority Note" },
+{ sender: "Hiring Team", ctx: "Follow-up" },
+{ sender: "Executive Office", ctx: "Company Update" }
+],
+templates: [
+{
+text: "We value work-life harmony, so we're moving all team check-ins to 8 AM your time to match HQ convenience.",
+tr: "Harmony only flows one direction when one time zone carries all the discomfort.",
+pro: "Suggest rotating meeting slots fairly or replacing recurring calls with async video updates."
+},
+{
+text: "You're hitting top-10% metrics, so we're giving you our highest rating—and keeping raises capped at 2% company-wide.",
+tr: "Top performance paired with a flat inflation-losing cap guarantees top talent leaves.",
+pro: "Ask calmly if bonus, extra leave days, or a written promotion review date can bridge the gap."
+},
+{
+text: "Please install our new productivity screenshot tracker on your laptop—it's strictly for 'supporting your focus.'",
+tr: "Surveillance software kills trust faster than any bad manager ever could.",
+pro: "Clarify exact privacy rules and whether evaluation is tied to deliverables or mouse-jiggle time."
+},
+{
+text: "Before issuing a final offer, can you complete a quick unpaid week-long 'live sprint' with our product team?",
+tr: "A full unpaid work week is free labor, not a fair evaluation step.",
+pro: "Counter politely with a paid short trial or a 45-minute deep dive into past work."
+}
+]
+},
+green: {
+channels: [
+{ channel: "📧 Talent Partner • Offer Stage", type: "mail", avatar: "✅" },
+{ channel: "💬 Slack • Async Update", type: "slack", avatar: "🎥" },
+{ channel: "🗓️ Quarterly Check-in • Lead", type: "meet", avatar: "🤝" }
+],
+senders: [
+{ sender: "Engineering Manager", ctx: "Team Update" },
+{ sender: "People Ops", ctx: "Compensation Note" },
+{ sender: "Product Lead", ctx: "Weekly Note" }
+],
+templates: [
+{
+text: "We reviewed external salary benchmarks and gave 14 team members an unprompted market-rate bump this month.",
+tr: "Proactive pay equity stops quiet quitting before it even starts.",
+pro: "Stay engaged and keep mentoring—companies that do this voluntarily are rare."
+},
+{
+text: "No-Meeting Wednesdays are strictly enforced company-wide so everyone gets a full uninterrupted deep-work day.",
+tr: "Leadership protecting calendar space is one of the highest-trust signals in modern work.",
+pro: "Use that protected day for your highest-impact strategic work."
+},
+{
+text: "After your interview loop, you'll receive clear written feedback and a final decision within 3 business days—no ghosting.",
+tr: "Respecting candidates' time proves the company treats people like humans, not tickets.",
+pro: "Send a brief thank-you note and keep the contact warm even if the role goes another way."
+}
+]
+}
+}
+};
+function pickSeeded(arr, seed) {
+return arr[Math.abs(seed) % arr.length];
+}
+function generateAutoScenario(modeName, seed) {
+const isRed = (Math.abs(seed) % 10) < 6; // 60% red flag, 40% green flag
+const bucket = AUTO_PARTS[modeName][isRed ? "red" : "green"];
+const ch = pickSeeded(bucket.channels, seed * 7 + 3);
+const sd = pickSeeded(bucket.senders, seed * 11 + 5);
+const tp = pickSeeded(bucket.templates, seed * 13 + 17);
+return {
+channel: ch.channel,
+channelType: ch.type,
+avatar: ch.avatar,
+sender: sd.sender,
+context: sd.ctx + " • Auto Daily",
+text: `\"${tp.text}\"`,
+answer: isRed ? "red" : "green",
+translation: tp.tr,
+proMove: tp.pro,
+salaryDelta: isRed ? -14 : 14,
+peaceDelta: isRed ? -16 : 16
+};
+}
+function parseSimpleCSVRow(line) {
+const out = []; let cur = ""; let inQ = false;
+for (let i = 0; i < line.length; i++) {
+const ch = line[i];
+if (ch === '"') { inQ = !inQ; }
+else if (ch === ',' && !inQ) { out.push(cur.trim()); cur = ""; }
+else cur += ch;
+}
+out.push(cur.trim());
+return out;
+}
+async function syncLiveSheetIfConfigured() {
+if (!LIVE_SHEET_CSV_URL) return;
+try {
+const cached = safeGetStorage(SHEET_CACHE_KEY, null);
+if (cached && Date.now() - cached.ts < 86400000 && cached.rows && cached.rows.length) {
+mergeSheetRows(cached.rows);
+return;
+}
+const res = await fetch(LIVE_SHEET_CSV_URL);
+if (!res.ok) return;
+const text = await res.text();
+const lines = text.split(/\r?\n/).slice(1).filter(Boolean);
+const rows = lines.map(parseSimpleCSVRow).filter(r => r.length >= 6);
+safeSetStorage(SHEET_CACHE_KEY, { ts: Date.now(), rows });
+mergeSheetRows(rows);
+} catch (e) {}
+}
+function mergeSheetRows(rows) {
+rows.forEach(r => {
+const [m, channel, sender, textVal, ans, tr, pro] = r;
+const target = m === "global" ? SCENARIOS.global : SCENARIOS.desi;
+if (!textVal || target.some(x => x.text === textVal)) return;
+target.push({
+channel: channel || "💬 Live Community",
+channelType: "wa",
+avatar: "📣",
+sender: sender || "Anonymous Employee",
+context: "Community Submission",
+text: textVal.startsWith('"') ? textVal : `\"${textVal}\"`,
+answer: (ans || "").toLowerCase().includes("green") ? "green" : "red",
+translation: tr || "Real story submitted by the community!",
+proMove: pro || "Document everything calmly and weigh your long-term growth.",
+salaryDelta: (ans || "").toLowerCase().includes("green") ? 12 : -14,
+peaceDelta: (ans || "").toLowerCase().includes("green") ? 14 : -16
+});
+});
+}
+// ---------- SUPABASE CLOUD BACKEND CONFIG (Paste free Supabase keys when hosting live) ----------
+const SUPABASE_CONFIG = {
+url: "",     // e.g. "https://YOUR_PROJECT.supabase.co"
+anonKey: "", // Public anon key from Supabase Settings -> API
+table: "scores"
+};
+const BOARD_KEY = "rfgf_leaderboard_v2";
+const PROFILE_KEY = "redflag_hr_profile";
+async function pushScoreToCloud(entry) {
+if (!SUPABASE_CONFIG.url || !SUPABASE_CONFIG.anonKey) return false;
+try {
+const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.table}`, {
+method: "POST",
+headers: {
+"Content-Type": "application/json",
+"apikey": SUPABASE_CONFIG.anonKey,
+"Authorization": `Bearer ${SUPABASE_CONFIG.anonKey}`,
+"Prefer": "return=minimal"
+},
+body: JSON.stringify({
+name: entry.name,
+mode: entry.mode,
+score: entry.score,
+time_sec: entry.timeSec,
+streak: entry.streak,
+linkedin: entry.linkedin || ""
+})
+});
+return res.ok;
+} catch (e) { return false; }
+}
+async function fetchCloudLeaderboard() {
+if (!SUPABASE_CONFIG.url || !SUPABASE_CONFIG.anonKey) return null;
+try {
+const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.table}?select=*&order=score.desc,time_sec.asc,streak.desc&limit=50`, {
+headers: {
+"apikey": SUPABASE_CONFIG.anonKey,
+"Authorization": `Bearer ${SUPABASE_CONFIG.anonKey}`
+}
+});
+if (!res.ok) return null;
+const data = await res.json();
+return data.map((row, idx) => ({
+id: "cloud-" + idx,
+name: row.name,
+mode: row.mode,
+score: Number(row.score),
+timeSec: Number(row.time_sec),
+streak: Number(row.streak),
+linkedin: sanitizeLinkedInUrl(row.linkedin),
+isSample: false
+}));
+} catch (e) { return null; }
+}
+// Sample placeholder roles so ranking layout is immediately clear (no fabricated real people/URLs)
+const SAMPLE_BOARD = [];
+function sanitizeLinkedInUrl(raw) {
+if (!raw) return "";
+const val = raw.trim();
+if (!val) return "";
+try {
+const u = new URL(val.startsWith("http") ? val : "https://" + val);
+if (u.hostname.toLowerCase().includes("linkedin.com")) return u.toString();
+} catch (e) {}
+return "";
+}
+function getAllBoardEntries() {
+const saved = safeGetStorage(BOARD_KEY, []);
+return [...SAMPLE_BOARD, ...saved];
+}
+function sortBoard(entries) {
+return [...entries].sort((a, b) => {
+if (b.score !== a.score) return b.score - a.score;
+if (a.timeSec !== b.timeSec) return a.timeSec - b.timeSec;
+return b.streak - a.streak;
+});
+}
+function estimateRankFor(sVal, tVal, stVal, targetMode) {
+const pool = sortBoard(
+getAllBoardEntries().filter(e => !targetMode || e.mode === targetMode)
+);
+let rank = 1;
+for (const e of pool) {
+if (e.score > sVal || (e.score === sVal && e.timeSec < tVal) || (e.score === sVal && e.timeSec === tVal && e.streak > stVal)) {
+rank++;
+}
+}
+return rank;
+}
+let boardFilter = "all";
+function renderLeaderboard() {
+const badge = document.getElementById("boardModeBadge");
+if (badge) badge.textContent = `Daily #${dailyNum}`;
+const list = document.getElementById("leaderboardList");
+if (!list) return;
+let entries = getAllBoardEntries();
+if (boardFilter !== "all") entries = entries.filter(e => e.mode === boardFilter);
+entries = sortBoard(entries);
+if (!entries.length) {
+list.innerHTML = `<div class="text-center text-xs text-slate-500 py-8 font-medium">No entries yet — finish a round to claim #1!</div>`;
+return;
+}
+list.innerHTML = entries.map((e, idx) => {
+const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+const isMe = !e.isSample;
+const rowBg = isMe
+? "bg-sky-50 border-sky-300 shadow-sm"
+: "bg-slate-50 border-slate-200";
+const modeTag = e.mode === "desi" ? "🇵🇰 Desi" : "🌍 Global";
+const liBtn = e.linkedin
+? `<a href="${e.linkedin}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-[#0A66C2] hover:bg-[#0959a8] text-white text-[10px] font-black shrink-0">in ↗</a>`
+: `<span class="px-2 py-1 rounded-lg bg-slate-200 text-slate-500 text-[10px] font-bold shrink-0">${e.isSample ? "Sample" : "No Link"}</span>`;
+return `
+<div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl border ${rowBg}">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-sm font-black text-slate-800 shrink-0">${medal}</div>
+<div class="min-w-0">
+<div class="text-xs sm:text-sm font-black text-slate-900 truncate">${escapeHtml(e.name)}${isMe ? ' <span class="text-[10px] text-sky-600 font-extrabold">(You)</span>' : ""}</div>
+<div class="text-[11px] font-bold text-slate-500 flex items-center gap-2">
+<span>${modeTag}</span>
+<span>•</span>
+<span class="tabular-nums">⏱️ ${Number(e.timeSec).toFixed(1)}s</span>
+<span>•</span>
+<span>🔥 ${e.streak}</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<div class="text-sm font-black text-slate-900 bg-white px-2.5 py-1 rounded-xl border border-slate-200 tabular-nums">${e.score}/5</div>
+${liBtn}
+</div>
+</div>`;
+}).join("");
+}
+function escapeHtml(str) {
+return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+function savePlayerToLeaderboard() {
+const nameRaw = document.getElementById("playerNameInput").value.trim();
+const liRaw = document.getElementById("playerLinkedInInput").value.trim();
+const msg = document.getElementById("joinBoardMsg");
+if (!nameRaw) {
+showToast("Please enter your name first!");
+document.getElementById("playerNameInput").focus();
+return;
+}
+const cleanLi = sanitizeLinkedInUrl(liRaw);
+if (liRaw && !cleanLi) {
+showToast("Enter a valid linkedin.com profile link!");
+return;
+}
+const saved = safeGetStorage(BOARD_KEY, []);
+const entry = {
+id: "me-" + Date.now(),
+name: nameRaw,
+mode,
+score,
+timeSec: Number(roundTimeSec.toFixed(1)),
+streak: stats.streak,
+linkedin: cleanLi,
+isSample: false
+};
+// Replace previous entry for same player name + mode today
+const filtered = saved.filter(x => !(x.name.toLowerCase() === nameRaw.toLowerCase() && x.mode === mode));
+filtered.push(entry);
+safeSetStorage(BOARD_KEY, filtered);
+safeSetStorage("redflag_hr_profile", { name: nameRaw, linkedin: cleanLi });
+const rNum = estimateRankFor(score, roundTimeSec, stats.streak, mode);
+msg.textContent = `Saved! You are currently #${rNum} in ${mode === "desi" ? "Desi Office" : "Global Corp"}.`;
+msg.classList.remove("hidden");
+document.getElementById("resRankPill").textContent = `🏅 Your Rank: #${rNum} (${Number(roundTimeSec).toFixed(1)}s)`;
+document.getElementById("linkedinPreview").textContent = buildShareMessage("linkedin");
+updateHeaderProfileUI();
+pushScoreToCloud(entry);
+updateHeaderProfileUI();
+renderLeaderboard();
+fetchCloudLeaderboard().then(rows => { if (rows && rows.length) { safeSetStorage(BOARD_KEY, rows); renderLeaderboard(); } });
+showToast("Added to Leaderboard! 🏅");
+}
+function updateHeaderProfileUI() {
+const prof = safeGetStorage(PROFILE_KEY, null);
+const lbl = document.getElementById("headerConnectLabel");
+if (lbl && prof && prof.name) {
+lbl.textContent = prof.name.split(" ")[0];
+}
+}
+// ---------- Helpers ----------
+function getDailyNumber() {
+const epoch = Date.UTC(2026, 11, 1);
+const now = new Date();
+const utcToday = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+return Math.max(1, Math.floor((utcToday - epoch) / 86400000) + 1);
+}
+function dayKeyFromDate(d) {
+return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+}
+function todayKey() {
+return dayKeyFromDate(new Date());
+}
+function yesterdayKey() {
+const d = new Date();
+d.setUTCDate(d.getUTCDate() - 1);
+return dayKeyFromDate(d);
+}
+function seededShuffle(arr, seed) {
+const copy = [...arr];
+let s = seed;
+for (let i = copy.length - 1; i > 0; i--) {
+s = (s * 9301 + 49297) % 233280;
+const j = Math.floor((s / 233280) * (i + 1));
+[copy[i], copy[j]] = [copy[j], copy[i]];
+}
+return copy;
+}
+function safeGetStorage(key, fallback) {
+try {
+const raw = localStorage.getItem(key);
+return raw ? JSON.parse(raw) : fallback;
+} catch (e) {
+return fallback;
+}
+}
+function safeSetStorage(key, val) {
+try {
+localStorage.setItem(key, JSON.stringify(val));
+} catch (e) {}
+}
+function copyText(text, msg = "Copied to clipboard!") {
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+} else {
+fallbackCopy(text, msg);
+}
+}
+function fallbackCopy(text, msg) {
+const ta = document.createElement("textarea");
+ta.value = text;
+ta.style.position = "fixed";
+ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand("copy"); showToast(msg); } catch (e) { showToast("Copy failed — select manually"); }
+document.body.removeChild(ta);
+}
+let toastTimer = null;
+function showToast(msg) {
+const el = document.getElementById("toast");
+el.textContent = msg;
+el.classList.remove("hidden");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => el.classList.add("hidden"), 2300);
+}
+// ---------- Countdown to Next Daily ----------
+let countdownInterval = null;
+function startCountdown() {
+clearInterval(countdownInterval);
+const tick = () => {
+const now = new Date();
+const nextUtc = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1));
+const diff = Math.max(0, Math.floor((nextUtc - now) / 1000));
+const h = String(Math.floor(diff / 3600)).padStart(2, "0");
+const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+const s = String(diff % 60).padStart(2, "0");
+const el = document.getElementById("countdownTimer");
+if (el) el.textContent = `${h}:${m}:${s}`;
+};
+tick();
+countdownInterval = setInterval(tick, 1000);
+}
+// ---------- Synthesized Sound Effects ----------
+let audioCtx = null;
+let muted = false;
+function playSound(type) {
+if (muted) return;
+try {
+if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+if (audioCtx.state === "suspended") audioCtx.resume();
+const now = audioCtx.currentTime;
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+if (type === "right") {
+osc.type = "triangle";
+osc.frequency.setValueAtTime(523.25, now);
+osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.11);
+gain.gain.setValueAtTime(0.13, now);
+gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+osc.start(now); osc.stop(now + 0.22);
+} else if (type === "wrong") {
+osc.type = "sawtooth";
+osc.frequency.setValueAtTime(210, now);
+osc.frequency.linearRampToValueAtTime(135, now + 0.17);
+gain.gain.setValueAtTime(0.08, now);
+gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+osc.start(now); osc.stop(now + 0.22);
+} else if (type === "win") {
+[523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+const o = audioCtx.createOscillator();
+const g = audioCtx.createGain();
+o.type = "triangle";
+o.frequency.setValueAtTime(freq, now + idx * 0.08);
+g.gain.setValueAtTime(0.11, now + idx * 0.08);
+g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.28);
+o.connect(g); g.connect(audioCtx.destination);
+o.start(now + idx * 0.08); o.stop(now + idx * 0.08 + 0.28);
+});
+}
+} catch (e) {}
+}
+// ---------- Persistent Stats (with fixed consecutive-day streak logic) ----------
+const STATS_KEY = "redflag_hr_stats_v2";
+let stats = safeGetStorage(STATS_KEY, {
+roundsPlayed: 0,
+totalCorrect: 0,
+totalAnswered: 0,
+streak: 0,
+bestStreak: 0,
+lastDailyKey: "",
+dailyCompleted: {} // { "YYYY-MM-DD_desi": { score, history, salary, peace } }
+});
+function saveStats() {
+safeSetStorage(STATS_KEY, stats);
+renderStats();
+updateHeaderProfileUI();
+renderLeaderboard();
+fetchCloudLeaderboard().then(rows => { if (rows && rows.length) { safeSetStorage(BOARD_KEY, rows); renderLeaderboard(); } });
+}
+function renderStats() {
+document.getElementById("streakCount").textContent = stats.streak;
+document.getElementById("statPlayed").textContent = stats.roundsPlayed;
+const acc = stats.totalAnswered > 0 ? Math.round((stats.totalCorrect / stats.totalAnswered) * 100) : 0;
+document.getElementById("statAcc").textContent = acc + "%";
+document.getElementById("statStreak").textContent = stats.streak;
+document.getElementById("statBest").textContent = stats.bestStreak;
+const apEl = document.getElementById("autoPilotSummary");
+if (apEl) {
+apEl.textContent = `Auto-Pilot active: ${SCENARIOS.desi.length} Desi + ${SCENARIOS.global.length} Global curated cards + infinite daily generator. Every day mixes fresh scenarios automatically—zero manual editing needed.`;
+}
+}
+// ---------- Game State ----------
+const dailyNum = getDailyNumber();
+let mode = "desi";
+let playType = "daily";
+let roundQueue = [];
+let currentIndex = 0;
+let score = 0;
+let combo = 0;
+let salaryMeter = 70;
+let peaceMeter = 75;
+let roundHistory = [];
+let locked = false;
+let roundTimeMs = 0;
+let roundTimeSec = 0;
+let timerRunning = false;
+let timerTickStart = 0;
+let speedInterval = null;
+function startSpeedTimer() {
+clearInterval(speedInterval);
+timerRunning = true;
+timerTickStart = performance.now();
+speedInterval = setInterval(() => {
+if (!timerRunning) return;
+const total = (roundTimeMs + (performance.now() - timerTickStart)) / 1000;
+const el = document.getElementById("timerPill");
+if (el) el.textContent = `⏱️ ${total.toFixed(1)}s`;
+}, 100);
+}
+function pauseSpeedTimer() {
+if (!timerRunning) return;
+roundTimeMs += performance.now() - timerTickStart;
+timerRunning = false;
+clearInterval(speedInterval);
+roundTimeSec = roundTimeMs / 1000;
+const el = document.getElementById("timerPill");
+if (el) el.textContent = `⏱️ ${roundTimeSec.toFixed(1)}s`;
+}
+function resetSpeedTimer() {
+clearInterval(speedInterval);
+timerRunning = false;
+roundTimeMs = 0;
+roundTimeSec = 0;
+const el = document.getElementById("timerPill");
+if (el) el.textContent = "⏱️ 0.0s";
+}
+document.getElementById("dailyLabel").textContent = `Challenge #${dailyNum} • Corporate Survival`;
+function getArchetype(s) {
+if (s === 5) return { title: "Future CEO / HR Whisperer", sub: "You spot toxic emails before the sender even hits Send.", emoji: "👑" };
+if (s === 4) return { title: "Senior Corporate Survivor", sub: "Sharp instincts. You definitely read your offer letter twice.", emoji: "🛡️" };
+if (s === 3) return { title: "Certified Corporate Majdoor", sub: "You survive meetings—just dodge Friday 6:55 PM calls.", emoji: "☕" };
+if (s === 2) return { title: "Pizza Party Victim", sub: "Wait... did you just accept a 5% hike with a smile?", emoji: "🍕" };
+return { title: "Corporate Intern", sub: "HR can still trap you with a 'we are family' line.", emoji: "🫠" };
+}
+function getChannelBadgeClass(type) {
+if (type === "wa") return "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200/80";
+if (type === "slack") return "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-purple-50 text-purple-800 border border-purple-200/80";
+if (type === "mail") return "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-sky-50 text-sky-800 border border-sky-200/80";
+return "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200/80";
+}
+function buildRoundQueue() {
+const pool = SCENARIOS[mode];
+if (playType === "daily") {
+const seed = dailyNum * 137 + (mode === "desi" ? 11 : 47);
+const curated = seededShuffle(pool, seed).slice(0, 3);
+const auto1 = generateAutoScenario(mode, dailyNum * 19 + (mode === "desi" ? 3 : 29));
+const auto2 = generateAutoScenario(mode, dailyNum * 31 + (mode === "desi" ? 7 : 53));
+return seededShuffle([...curated, auto1, auto2], seed + 5);
+}
+const rSeed = Math.floor(Math.random() * 999999);
+const curated = seededShuffle(pool, rSeed).slice(0, 3);
+const auto1 = generateAutoScenario(mode, rSeed + 17);
+const auto2 = generateAutoScenario(mode, rSeed + 41);
+return seededShuffle([...curated, auto1, auto2], rSeed + 9);
+}
+function startRound() {
+clearInterval(countdownInterval);
+const dKey = `${todayKey()}_${mode}`;
+if (playType === "daily" && stats.dailyCompleted && stats.dailyCompleted[dKey]) {
+const saved = stats.dailyCompleted[dKey];
+score = saved.score;
+roundHistory = saved.history;
+salaryMeter = saved.salary;
+peaceMeter = saved.peace;
+roundTimeSec = saved.timeSec || 0;
+showResultScreen(true);
+return;
+}
+roundQueue = buildRoundQueue();
+currentIndex = 0;
+score = 0;
+combo = 0;
+salaryMeter = 70;
+peaceMeter = 75;
+roundHistory = [];
+locked = false;
+resetSpeedTimer();
+document.getElementById("resultScreen").classList.add("hidden");
+document.getElementById("resultScreen").classList.remove("flex");
+document.getElementById("playArea").classList.remove("hidden");
+document.getElementById("hudBar").classList.remove("hidden");
+renderCurrentScenario();
+}
+function updateMeters() {
+salaryMeter = Math.max(0, Math.min(100, salaryMeter));
+peaceMeter = Math.max(0, Math.min(100, peaceMeter));
+document.getElementById("salaryPct").textContent = salaryMeter + "%";
+document.getElementById("peacePct").textContent = peaceMeter + "%";
+document.getElementById("salaryBar").style.width = salaryMeter + "%";
+document.getElementById("peaceBar").style.width = peaceMeter + "%";
+document.getElementById("salaryBar").className =
+`h-full rounded-full transition-all duration-300 ${salaryMeter < 35 ? "bg-red-500" : salaryMeter < 65 ? "bg-amber-500" : "bg-emerald-500"}`;
+document.getElementById("peaceBar").className =
+`h-full rounded-full transition-all duration-300 ${peaceMeter < 35 ? "bg-red-500" : peaceMeter < 65 ? "bg-amber-500" : "bg-sky-500"}`;
+const comboEl = document.getElementById("comboPill");
+if (combo >= 2) {
+comboEl.textContent = `⚡ ${combo}x Streak`;
+comboEl.classList.remove("hidden");
+} else {
+comboEl.classList.add("hidden");
+}
+const avg = (salaryMeter + peaceMeter) / 2;
+const moodEl = document.getElementById("moodAvatar");
+if (moodEl) {
+moodEl.textContent = avg >= 75 ? "😎" : avg >= 55 ? "😅" : avg >= 38 ? "😰" : "🫠";
+}
+}
+function spawnFloatPop(text, colorClass) {
+const el = document.createElement("div");
+el.className = `float-pop text-lg sm:text-xl font-black px-4 py-1.5 rounded-full shadow-xl border border-white/30 ${colorClass}`;
+el.textContent = text;
+document.body.appendChild(el);
+setTimeout(() => el.remove(), 900);
+}
+function renderProgressDots() {
+const container = document.getElementById("progressDots");
+container.innerHTML = "";
+for (let i = 0; i < roundQueue.length; i++) {
+const dot = document.createElement("div");
+let cls = "h-2 flex-1 rounded-full transition-all duration-300 ";
+if (i < roundHistory.length) {
+cls += roundHistory[i] === "right" ? "bg-emerald-500" : "bg-red-500";
+} else if (i === currentIndex) {
+cls += "bg-slate-900";
+} else {
+cls += "bg-slate-200";
+}
+dot.className = cls;
+container.appendChild(dot);
+}
+}
+function resetCardVisuals() {
+const card = document.getElementById("scenarioCard");
+card.classList.remove("swipe-left", "swipe-right");
+card.style.transform = "";
+card.style.opacity = "";
+card.style.borderColor = "";
+document.getElementById("stampRed").style.opacity = "0";
+document.getElementById("stampGreen").style.opacity = "0";
+}
+function renderCurrentScenario() {
+const item = roundQueue[currentIndex];
+const card = document.getElementById("scenarioCard");
+resetCardVisuals();
+card.classList.remove("card-enter");
+void card.offsetWidth;
+card.classList.add("card-enter");
+const ch = document.getElementById("channelBadge");
+ch.textContent = item.channel;
+ch.className = getChannelBadgeClass(item.channelType);
+document.getElementById("packBadge").textContent = playType === "daily" ? `Daily #${dailyNum}` : "Endless";
+document.getElementById("senderAvatar").textContent = item.avatar;
+document.getElementById("senderName").textContent = item.sender;
+document.getElementById("senderContext").textContent = item.context;
+document.getElementById("scenarioText").textContent = item.text;
+const metaLeft = document.getElementById("msgMetaLeft");
+const metaRight = document.getElementById("msgMetaRight");
+if (item.channelType === "wa") { metaLeft.textContent = "Online"; metaRight.textContent = "✓✓ Read"; metaRight.className = "text-sky-500"; }
+else if (item.channelType === "slack") { metaLeft.textContent = "Active • Thread"; metaRight.textContent = "⚡ Priority"; metaRight.className = "text-purple-600"; }
+else if (item.channelType === "mail") { metaLeft.textContent = "Inbox • Verified"; metaRight.textContent = "📩 High Importance"; metaRight.className = "text-blue-600"; }
+else { metaLeft.textContent = "Live Meeting"; metaRight.textContent = "🎙️ In Progress"; metaRight.className = "text-amber-600"; }
+document.getElementById("roundLabel").textContent = `Scenario ${currentIndex + 1} of ${roundQueue.length}`;
+document.getElementById("scoreLabel").textContent = `Score: ${score}`;
+document.getElementById("feedbackPanel").classList.add("hidden");
+document.getElementById("decisionButtons").classList.remove("hidden");
+document.getElementById("cardStackWrap").classList.remove("hidden");
+renderProgressDots();
+updateMeters();
+locked = false;
+startSpeedTimer();
+}
+function handleGuess(choice) {
+if (locked) return;
+locked = true;
+pauseSpeedTimer();
+const item = roundQueue[currentIndex];
+const isCorrect = choice === item.answer;
+const card = document.getElementById("scenarioCard");
+document.getElementById(choice === "red" ? "stampRed" : "stampGreen").style.opacity = "1";
+card.classList.add(choice === "red" ? "swipe-left" : "swipe-right");
+if (isCorrect) {
+score++;
+combo++;
+salaryMeter += 8;
+peaceMeter += 8;
+roundHistory.push("right");
+playSound("right");
+spawnFloatPop(combo >= 2 ? `🔥 ${combo}x COMBO!` : "✅ +100 XP", "bg-emerald-500 text-white");
+if (typeof confetti === "function") {
+confetti({ particleCount: combo >= 2 ? 42 : 20, spread: 55, origin: { y: 0.55 }, colors: ["#10B981", "#F59E0B", "#38BDF8"] });
+}
+} else {
+combo = 0;
+salaryMeter += item.salaryDelta < 0 ? Math.max(-14, item.salaryDelta) : -6;
+peaceMeter += item.peaceDelta < 0 ? Math.max(-14, item.peaceDelta) : -8;
+roundHistory.push("wrong");
+playSound("wrong");
+card.classList.add("shake-card");
+spawnFloatPop("🚩 HR GOT YOU!", "bg-red-500 text-white");
+}
+setTimeout(() => {
+document.getElementById("cardStackWrap").classList.add("hidden");
+document.getElementById("decisionButtons").classList.add("hidden");
+const panel = document.getElementById("feedbackPanel");
+const badge = document.getElementById("fbBadge");
+if (isCorrect) {
+panel.className = "rounded-3xl p-5 border-2 border-emerald-300 bg-emerald-50 shadow-lg card-enter";
+document.getElementById("fbIcon").textContent = combo >= 3 ? "🔥" : "🎯";
+document.getElementById("fbTitle").textContent = combo >= 3 ? "Unstoppable!" : "Spot On!";
+badge.className = "text-[11px] font-black px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-900 shrink-0";
+} else {
+panel.className = "rounded-3xl p-5 border-2 border-red-300 bg-red-50 shadow-lg card-enter";
+document.getElementById("fbIcon").textContent = "😬";
+document.getElementById("fbTitle").textContent = "HR Fooled You!";
+badge.className = "text-[11px] font-black px-2.5 py-1 rounded-full bg-red-200 text-red-900 shrink-0";
+}
+badge.textContent = item.answer === "red" ? "🚩 Actually Red Flag" : "✅ Actually Green Flag";
+document.getElementById("fbTranslation").textContent = item.translation;
+document.getElementById("fbProMove").textContent = item.proMove;
+document.getElementById("nextBtn").textContent =
+currentIndex + 1 >= roundQueue.length ? "See My Corporate Rank →" : "Next Scenario →";
+panel.classList.remove("hidden");
+document.getElementById("scoreLabel").textContent = `Score: ${score}`;
+renderProgressDots();
+updateMeters();
+}, 220);
+}
+function finishRound() {
+stats.roundsPlayed++;
+stats.totalCorrect += score;
+stats.totalAnswered += roundQueue.length;
+if (playType === "daily") {
+const tKey = todayKey();
+const yKey = yesterdayKey();
+if (stats.lastDailyKey !== tKey) {
+if (stats.lastDailyKey === yKey) stats.streak += 1;
+else stats.streak = 1;
+stats.lastDailyKey = tKey;
+if (stats.streak > stats.bestStreak) stats.bestStreak = stats.streak;
+}
+if (!stats.dailyCompleted) stats.dailyCompleted = {};
+stats.dailyCompleted[`${tKey}_${mode}`] = {
+score, history: [...roundHistory], salary: salaryMeter, peace: peaceMeter, timeSec: Number(roundTimeSec.toFixed(1))
+};
+}
+saveStats();
+showResultScreen(false);
+}
+function showResultScreen(isReplayView) {
+document.getElementById("playArea").classList.add("hidden");
+document.getElementById("hudBar").classList.add("hidden");
+const res = document.getElementById("resultScreen");
+res.classList.remove("hidden");
+res.classList.add("flex");
+const grid = roundHistory.map(r => (r === "right" ? "🟩" : "🟥")).join("");
+const modeName = mode === "desi" ? "Desi Office" : "Global Corp";
+const arch = getArchetype(score);
+if (!isReplayView && score >= 4) {
+playSound("win");
+if (score === 5 && typeof confetti === "function") {
+confetti({ particleCount: 100, spread: 75, origin: { y: 0.6 } });
+}
+}
+document.getElementById("resModeTag").textContent =
+playType === "daily"
+? (isReplayView ? `Daily #${dailyNum} Completed • ${modeName}` : `Daily Challenge #${dailyNum} • ${modeName}`)
+: `Endless Mode • ${modeName}`;
+document.getElementById("resEmoji").textContent = arch.emoji;
+document.getElementById("resArchetype").textContent = arch.title;
+document.getElementById("resSub").textContent = arch.sub;
+document.getElementById("resGridHeader").textContent = `Red Flag Green Flag #${dailyNum} • ${score}/5`;
+document.getElementById("resEmojiGrid").textContent = grid;
+document.getElementById("resTime").textContent = `${Number(roundTimeSec).toFixed(1)}s`;
+document.getElementById("resStreak").textContent = stats.streak;
+document.getElementById("resSalary").textContent = salaryMeter + "%";
+document.getElementById("resPeace").textContent = peaceMeter + "%";
+const estRank = estimateRankFor(score, roundTimeSec, stats.streak, mode);
+document.getElementById("resRankPill").textContent = `🏅 Estimated Rank: #${estRank} in ${modeName}`;
+const prof = safeGetStorage("redflag_hr_profile", null);
+if (prof) {
+if (!document.getElementById("playerNameInput").value) document.getElementById("playerNameInput").value = prof.name || "";
+if (!document.getElementById("playerLinkedInInput").value) document.getElementById("playerLinkedInInput").value = prof.linkedin || "";
+}
+document.getElementById("joinBoardMsg").classList.add("hidden");
+document.getElementById("linkedinPreview").textContent = buildShareMessage("linkedin");
+document.getElementById("nextDailyBox").classList.toggle("hidden", playType !== "daily");
+if (playType === "daily") startCountdown();
+}
+function getPlayerName() {
+const inp = document.getElementById("playerNameInput");
+return inp ? inp.value.trim() : "";
+}
+function buildShareMessage(platform) {
+const grid = roundHistory.map(r => (r === "right" ? "🟩" : "🟥")).join("");
+const arch = getArchetype(score);
+const modeName = mode === "desi" ? "Desi Office" : "Global Corp";
+const pName = getPlayerName();
+const nameLine = pName ? `Player: ${pName}\n` : "";
+if (platform === "linkedin") {
+return `🚩 Red Flag Green Flag #${dailyNum} (${modeName})\n\n${nameLine}Score: ${score}/5 | Time: ${Number(roundTimeSec).toFixed(1)}s | Rank: ${arch.title}\n${grid}\n🔥 Streak: ${stats.streak} | 💰 Salary: ${salaryMeter}% | 🧠 Peace: ${peaceMeter}%\n\nHow fast can you spot toxic HR & office messages? Drop your score below 👇\n\n#CorporateLife #HR #CareerGrowth #WorkplaceCulture #RedFlagGreenFlag`;
+}
+return `🚩 Red Flag Green Flag #${dailyNum} (${modeName})\n${pName ? pName + " scored" : "I scored"} ${score}/5 — "${arch.title}"!\n${grid}\n🔥 Streak: ${stats.streak} | Can you beat my score?`;
+}
+// ---------- Canvas Scorecard PNG Generator (Viral LinkedIn Visual!) ----------
+function roundRect(ctx, x, y, w, h, r) {
+ctx.beginPath();
+ctx.moveTo(x + r, y);
+ctx.arcTo(x + w, y, x + w, y + h, r);
+ctx.arcTo(x + w, y + h, x, y + h, r);
+ctx.arcTo(x, y + h, x, y, r);
+ctx.arcTo(x, y, x + w, y, r);
+ctx.closePath();
+}
+function createScorecardCanvas() {
+const canvas = document.createElement("canvas");
+const W = 1080, H = 1080;
+canvas.width = W; canvas.height = H;
+const ctx = canvas.getContext("2d");
+// Background gradient
+const bg = ctx.createLinearGradient(0, 0, W, H);
+bg.addColorStop(0, "#020617");
+bg.addColorStop(0.55, "#0F172A");
+bg.addColorStop(1, "#1E1B4B");
+ctx.fillStyle = bg;
+ctx.fillRect(0, 0, W, H);
+// Decorative glow circles
+const g1 = ctx.createRadialGradient(900, 180, 20, 900, 180, 320);
+g1.addColorStop(0, "rgba(239,68,68,0.28)");
+g1.addColorStop(1, "rgba(239,68,68,0)");
+ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+const g2 = ctx.createRadialGradient(180, 920, 20, 180, 920, 340);
+g2.addColorStop(0, "rgba(16,185,129,0.25)");
+g2.addColorStop(1, "rgba(16,185,129,0)");
+ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+// Outer Card
+roundRect(ctx, 70, 70, W - 140, H - 140, 48);
+ctx.fillStyle = "rgba(255,255,255,0.06)";
+ctx.fill();
+ctx.lineWidth = 2;
+ctx.strokeStyle = "rgba(255,255,255,0.16)";
+ctx.stroke();
+// Split Red/Green Flag Brand Logo on PNG
+const logoS = 76, lx = W / 2 - logoS / 2, ly = 102;
+ctx.save();
+roundRect(ctx, lx, ly, logoS, logoS, 18);
+ctx.clip();
+ctx.fillStyle = "#EF4444"; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx + logoS, ly); ctx.lineTo(lx, ly + logoS); ctx.closePath(); ctx.fill();
+ctx.fillStyle = "#10B981"; ctx.beginPath(); ctx.moveTo(lx + logoS, ly); ctx.lineTo(lx + logoS, ly + logoS); ctx.lineTo(lx, ly + logoS); ctx.closePath(); ctx.fill();
+ctx.fillStyle = "#FFFFFF";
+ctx.fillRect(lx + 16, ly + 15, 4, 24);
+ctx.beginPath(); ctx.moveTo(lx + 20, ly + 16); ctx.lineTo(lx + 38, ly + 22); ctx.lineTo(lx + 20, ly + 29); ctx.closePath(); ctx.fill();
+ctx.fillRect(lx + 42, ly + 36, 4, 24);
+ctx.beginPath(); ctx.moveTo(lx + 46, ly + 37); ctx.lineTo(lx + 62, ly + 43); ctx.lineTo(lx + 46, ly + 50); ctx.closePath(); ctx.fill();
+ctx.restore();
+// Header
+const modeName = mode === "desi" ? "DESI OFFICE EDITION" : "GLOBAL CORP EDITION";
+ctx.fillStyle = "#F59E0B";
+ctx.font = "800 28px Inter, system-ui, sans-serif";
+ctx.textAlign = "center";
+ctx.fillText(`RED FLAG GREEN FLAG  •  DAILY #${dailyNum}`, W / 2, 215);
+ctx.fillStyle = "#94A3B8";
+ctx.font = "700 22px Inter, system-ui, sans-serif";
+ctx.fillText(modeName, W / 2, 250);
+// Emoji + Rank
+const arch = getArchetype(score);
+ctx.font = "120px system-ui, sans-serif";
+ctx.fillText(arch.emoji, W / 2, 360);
+ctx.fillStyle = "#FFFFFF";
+ctx.font = "900 56px Inter, system-ui, sans-serif";
+ctx.fillText(arch.title, W / 2, 445);
+ctx.fillStyle = "#CBD5E1";
+ctx.font = "500 28px Inter, system-ui, sans-serif";
+ctx.fillText(`Score: ${score} / 5   •   Time: ${Number(roundTimeSec).toFixed(1)}s   •   Streak: ${stats.streak}`, W / 2, 505);
+// Draw crisp square emoji-style grid blocks
+const boxSize = 92, gap = 22;
+const totalW = roundHistory.length * boxSize + (roundHistory.length - 1) * gap;
+let startX = (W - totalW) / 2;
+const yBox = 565;
+roundHistory.forEach(r => {
+roundRect(ctx, startX, yBox, boxSize, boxSize, 20);
+ctx.fillStyle = r === "right" ? "#10B981" : "#EF4444";
+ctx.fill();
+ctx.fillStyle = "#FFFFFF";
+ctx.font = "900 44px Inter, system-ui, sans-serif";
+ctx.fillText(r === "right" ? "✓" : "✕", startX + boxSize / 2, yBox + 62);
+startX += boxSize + gap;
+});
+// Meters panel
+roundRect(ctx, 160, 720, W - 320, 150, 28);
+ctx.fillStyle = "rgba(15,23,42,0.72)";
+ctx.fill();
+ctx.strokeStyle = "rgba(255,255,255,0.12)";
+ctx.stroke();
+ctx.textAlign = "center";
+ctx.fillStyle = "#94A3B8"; ctx.font = "700 22px Inter, system-ui, sans-serif";
+ctx.fillText("SALARY VALUE", 340, 775);
+ctx.fillStyle = "#34D399"; ctx.font = "900 50px Inter, system-ui, sans-serif";
+ctx.fillText(`${salaryMeter}%`, 340, 835);
+ctx.fillStyle = "#94A3B8"; ctx.font = "700 22px Inter, system-ui, sans-serif";
+ctx.fillText("MENTAL PEACE", 740, 775);
+ctx.fillStyle = "#38BDF8"; ctx.font = "900 50px Inter, system-ui, sans-serif";
+ctx.fillText(`${peaceMeter}%`, 740, 835);
+// Footer branding + optional player name
+const pName = getPlayerName();
+ctx.fillStyle = pName ? "#F8FAFC" : "#94A3B8";
+ctx.font = "800 26px Inter, system-ui, sans-serif";
+ctx.fillText(pName ? `Played by ${pName}  •  Red Flag Green Flag` : "Can you spot Red Flags vs Green Flags? Play Now", W / 2, 955);
+return canvas;
+}
+function downloadScorecardPNG() {
+const canvas = createScorecardCanvas();
+try {
+const link = document.createElement("a");
+link.download = `red-flag-green-flag-day-${dailyNum}.png`;
+link.href = canvas.toDataURL("image/png");
+document.body.appendChild(link);
+link.click();
+document.body.removeChild(link);
+showToast("Scorecard PNG saved! Attach it to your LinkedIn post 🖼️");
+} catch (e) {
+showToast("Image export blocked in preview — use Copy Caption!");
+}
+}
+async function shareViaNativeApp() {
+const text = buildShareMessage("linkedin");
+try {
+if (navigator.share) {
+const canvas = createScorecardCanvas();
+const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+if (blob && navigator.canShare) {
+const file = new File([blob], `red-flag-green-flag-day-${dailyNum}.png`, { type: "image/png" });
+if (navigator.canShare({ files: [file] })) {
+await navigator.share({ title: `Red Flag Green Flag #${dailyNum}`, text, files: [file] });
+return;
+}
+}
+await navigator.share({ title: `Red Flag Green Flag #${dailyNum}`, text });
+return;
+}
+} catch (e) {
+if (e && e.name === "AbortError") return;
+}
+copyText(text, "Caption copied! Use Direct LinkedIn Share or Save PNG.");
+}
+// ---------- Touch / Drag Swipe with Visual Stamps ----------
+let startX = 0, startY = 0, dragging = false;
+const cardEl = document.getElementById("scenarioCard");
+cardEl.addEventListener("pointerdown", (e) => {
+if (locked) return;
+startX = e.clientX;
+startY = e.clientY;
+dragging = true;
+cardEl.style.transition = "none";
+});
+window.addEventListener("pointermove", (e) => {
+if (!dragging || locked) return;
+const dx = e.clientX - startX;
+const dy = e.clientY - startY;
+if (Math.abs(dy) > Math.abs(dx) && Math.abs(dx) < 18) return; // let vertical scroll breathe
+cardEl.style.transform = `translateX(${dx}px) rotate(${dx * 0.045}deg)`;
+const ratio = Math.min(1, Math.abs(dx) / 95);
+if (dx < -10) {
+document.getElementById("stampRed").style.opacity = String(ratio);
+document.getElementById("stampGreen").style.opacity = "0";
+cardEl.style.borderColor = `rgba(239, 68, 68, ${0.2 + ratio * 0.7})`;
+} else if (dx > 10) {
+document.getElementById("stampGreen").style.opacity = String(ratio);
+document.getElementById("stampRed").style.opacity = "0";
+cardEl.style.borderColor = `rgba(16, 185, 129, ${0.2 + ratio * 0.7})`;
+} else {
+document.getElementById("stampRed").style.opacity = "0";
+document.getElementById("stampGreen").style.opacity = "0";
+cardEl.style.borderColor = "";
+}
+});
+window.addEventListener("pointerup", (e) => {
+if (!dragging) return;
+dragging = false;
+const dx = e.clientX - startX;
+cardEl.style.transition = "transform 0.2s ease, border-color 0.2s ease";
+if (dx < -85) handleGuess("red");
+else if (dx > 85) handleGuess("green");
+else resetCardVisuals();
+});
+// ---------- Salary Reality Check Calculator (Compounded Real Math + Live) ----------
+let currency = "PKR";
+function formatMoney(num) {
+return `${currency} ${Math.round(num).toLocaleString("en-US")}`;
+}
+function runCalculator() {
+const salary = Math.max(0, parseFloat(document.getElementById("calcSalary").value) || 0);
+const hike = Math.max(0, parseFloat(document.getElementById("calcHike").value) || 0);
+const inflation = Math.max(0, parseFloat(document.getElementById("calcInflation").value) || 0);
+const newPaper = salary * (1 + hike / 100);
+const breakeven = salary * (1 + inflation / 100);
+const realFactor = (1 + hike / 100) / (1 + inflation / 100) - 1;
+const realPct = realFactor * 100;
+const monthlyDiff = newPaper - breakeven;
+document.getElementById("calcNewPaper").textContent = formatMoney(newPaper);
+document.getElementById("calcBreakeven").textContent = formatMoney(breakeven);
+const gapEl = document.getElementById("calcRealGap");
+const badge = document.getElementById("calcVerdictBadge");
+const comment = document.getElementById("calcCommentary");
+const bar = document.getElementById("calcCompareBar");
+const lossEl = document.getElementById("calcMonthlyLoss");
+const ratioWidth = breakeven > 0 ? Math.min(100, Math.max(12, Math.round((newPaper / breakeven) * 100))) : 100;
+bar.style.width = ratioWidth + "%";
+if (monthlyDiff < 0) {
+lossEl.textContent = `Monthly purchasing power gap: -${formatMoney(Math.abs(monthlyDiff))}/mo`;
+lossEl.className = "text-[11px] font-bold text-red-600";
+} else {
+lossEl.textContent = `Monthly real gain above inflation: +${formatMoney(monthlyDiff)}/mo`;
+lossEl.className = "text-[11px] font-bold text-emerald-600";
+}
+if (realPct < -1.5) {
+gapEl.textContent = `${realPct.toFixed(1)}% / yr`;
+gapEl.className = "text-lg font-black text-red-600 mt-0.5 tabular-nums";
+badge.textContent = "🚩 Disguised Pay Cut";
+badge.className = "px-3 py-1 rounded-full text-xs font-black bg-red-100 text-red-700";
+bar.className = "h-full bg-red-500 rounded-full transition-all duration-300";
+comment.textContent = `Paper par salary ${formatMoney(newPaper)} ho gayi, lekin real purchasing power inflation ke baad ${Math.abs(realPct).toFixed(1)}% kam hui hai. Yeh increment nahi, silent loss hai.`;
+} else if (realPct <= 2) {
+gapEl.textContent = `${realPct >= 0 ? "+" : ""}${realPct.toFixed(1)}% / yr`;
+gapEl.className = "text-lg font-black text-amber-600 mt-0.5 tabular-nums";
+badge.textContent = "😐 Just Surviving";
+badge.className = "px-3 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-800";
+bar.className = "h-full bg-amber-500 rounded-full transition-all duration-300";
+comment.textContent = `Aap sirf mehangai ke barabar chal rahe hain. Mehnat wahi hai, net growth almost zero. Market benchmarks check kar ke talk zaroor karein.`;
+} else {
+gapEl.textContent = `+${realPct.toFixed(1)}% / yr`;
+gapEl.className = "text-lg font-black text-emerald-600 mt-0.5 tabular-nums";
+badge.textContent = "✅ Real Growth";
+badge.className = "px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-800";
+bar.className = "h-full bg-emerald-500 rounded-full transition-all duration-300";
+comment.textContent = `Solid win! Inflation cover karne ke baad bhi aapko +${realPct.toFixed(1)}% real purchasing jump mila hai.`;
+}
+const targetHike = Math.max(Math.ceil(hike + 6), Math.round(inflation + 5));
+const targetSalary = salary * (1 + targetHike / 100);
+document.getElementById("calcScript").textContent =
+`"Thank you for the ${hike}% review offer. I truly value contributing to the team and would love to grow here. Given my impact over the past year and current inflation (~${inflation}%), I was hoping for an adjustment closer to ${formatMoney(targetSalary)} (${targetHike}%) so my compensation reflects both market rates and added responsibilities. Could we review this together?"`;
+}
+// ---------- Tab Switching ----------
+function switchTab(tab) {
+const views = { game: "viewGame", board: "viewBoard", calc: "viewCalc", stats: "viewStats" };
+const tabs = { game: "tabGame", board: "tabBoard", calc: "tabCalc", stats: "tabStats" };
+Object.keys(views).forEach(k => {
+const v = document.getElementById(views[k]);
+const t = document.getElementById(tabs[k]);
+if (k === tab) {
+v.classList.remove("hidden"); v.classList.add("flex");
+t.className = "flex-1 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 border-red-500 text-white transition";
+} else {
+v.classList.add("hidden"); v.classList.remove("flex");
+t.className = "flex-1 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition";
+}
+});
+if (tab === "board") renderLeaderboard();
+if (tab === "calc") runCalculator();
+if (tab === "stats") renderStats();
+}
+// ---------- Event Listeners ----------
+document.getElementById("tabGame").addEventListener("click", () => switchTab("game"));
+document.getElementById("tabCalc").addEventListener("click", () => switchTab("calc"));
+document.getElementById("tabBoard").addEventListener("click", () => switchTab("board"));
+document.getElementById("tabStats").addEventListener("click", () => switchTab("stats"));
+document.getElementById("viewBoardFromResultBtn").addEventListener("click", () => switchTab("board"));
+document.getElementById("joinBoardBtn").addEventListener("click", savePlayerToLeaderboard);
+[
+["boardFilterAll", "all"],
+["boardFilterDesi", "desi"],
+["boardFilterGlobal", "global"]
+].forEach(([id, val]) => {
+document.getElementById(id).addEventListener("click", () => {
+boardFilter = val;
+["boardFilterAll", "boardFilterDesi", "boardFilterGlobal"].forEach(bid => {
+document.getElementById(bid).className = bid === id
+? "flex-1 py-1.5 px-2 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm transition"
+: "flex-1 py-1.5 px-2 rounded-lg text-xs font-extrabold text-slate-500 hover:text-slate-800 transition";
+});
+updateHeaderProfileUI();
+renderLeaderboard();
+fetchCloudLeaderboard().then(rows => { if (rows && rows.length) { safeSetStorage(BOARD_KEY, rows); renderLeaderboard(); } });
+});
+});
+document.getElementById("openCalcFromResult").addEventListener("click", () => switchTab("calc"));
+document.getElementById("muteBtn").addEventListener("click", (e) => {
+muted = !muted;
+e.currentTarget.textContent = muted ? "🔇" : "🔊";
+showToast(muted ? "Sound muted" : "Sound enabled");
+});
+document.getElementById("modeDesi").addEventListener("click", () => {
+if (mode === "desi") return;
+mode = "desi";
+document.getElementById("modeDesi").className = "flex-1 py-1.5 px-2.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm transition";
+document.getElementById("modeGlobal").className = "flex-1 py-1.5 px-2.5 rounded-lg text-xs font-extrabold text-slate-500 hover:text-slate-800 transition";
+startRound();
+});
+document.getElementById("modeGlobal").addEventListener("click", () => {
+if (mode === "global") return;
+mode = "global";
+document.getElementById("modeGlobal").className = "flex-1 py-1.5 px-2.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm transition";
+document.getElementById("modeDesi").className = "flex-1 py-1.5 px-2.5 rounded-lg text-xs font-extrabold text-slate-500 hover:text-slate-800 transition";
+startRound();
+});
+document.getElementById("playTypeBtn").addEventListener("click", (e) => {
+playType = playType === "daily" ? "endless" : "daily";
+e.currentTarget.textContent = playType === "daily" ? "♾️ Endless Mode" : "📅 Daily Challenge";
+startRound();
+});
+document.getElementById("btnRed").addEventListener("click", () => handleGuess("red"));
+document.getElementById("btnGreen").addEventListener("click", () => handleGuess("green"));
+document.getElementById("nextBtn").addEventListener("click", () => {
+currentIndex++;
+if (currentIndex >= roundQueue.length) finishRound();
+else renderCurrentScenario();
+});
+document.getElementById("playAgainBtn").addEventListener("click", () => {
+playType = "endless";
+document.getElementById("playTypeBtn").textContent = "📅 Daily Challenge";
+startRound();
+});
+document.getElementById("downloadCardBtn").addEventListener("click", downloadScorecardPNG);
+document.getElementById("copyLinkedInBtn").addEventListener("click", () => {
+copyText(buildShareMessage("linkedin"), "LinkedIn post copied! Paste it now 🚀");
+});
+document.getElementById("copyCaptionSmallBtn").addEventListener("click", () => {
+copyText(buildShareMessage("linkedin"), "Caption copied!");
+});
+document.getElementById("directLinkedInBtn").addEventListener("click", () => {
+const text = buildShareMessage("linkedin");
+copyText(text, "Opening LinkedIn composer (caption copied too!) 🚀");
+const liUrl = "https://www.linkedin.com/feed/?shareActive=true&text=" + encodeURIComponent(text);
+window.open(liUrl, "_blank", "noopener,noreferrer");
+});
+document.getElementById("nativeShareBtn").addEventListener("click", shareViaNativeApp);
+document.getElementById("playerNameInput").addEventListener("input", () => {
+document.getElementById("linkedinPreview").textContent = buildShareMessage("linkedin");
+});
+document.getElementById("shareWhatsAppBtn").addEventListener("click", () => {
+const text = buildShareMessage("whatsapp");
+copyText(text, "WhatsApp text copied!");
+window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+});
+document.getElementById("leadForm")?.addEventListener("submit", (e) => {
+e.preventDefault();
+const email = document.getElementById("leadEmail").value.trim();
+if (!email) return;
+const saved = safeGetStorage("redflag_hr_leads", []);
+saved.push({ email, ts: Date.now() });
+safeSetStorage("redflag_hr_leads", saved);
+const msg = document.getElementById("leadMsg");
+msg.textContent = `Saved (${email})! Live site par yeh aapke email list / WhatsApp community se connect hoga.`;
+msg.classList.remove("hidden");
+document.getElementById("leadEmail").value = "";
+});
+// Calculator Events (Live updates on input)
+["calcSalary", "calcHike", "calcInflation"].forEach(id => {
+document.getElementById(id).addEventListener("input", runCalculator);
+});
+document.getElementById("currPKR").addEventListener("click", () => {
+currency = "PKR";
+document.getElementById("currLabel").textContent = "PKR";
+document.getElementById("currPKR").className = "px-2.5 py-1 rounded-lg text-xs font-black bg-white shadow-sm text-slate-900";
+document.getElementById("currUSD").className = "px-2.5 py-1 rounded-lg text-xs font-black text-slate-500";
+document.getElementById("calcSalary").value = 70000;
+document.getElementById("calcInflation").value = 12;
+runCalculator();
+});
+document.getElementById("currUSD").addEventListener("click", () => {
+currency = "USD";
+document.getElementById("currLabel").textContent = "USD";
+document.getElementById("currUSD").className = "px-2.5 py-1 rounded-lg text-xs font-black bg-white shadow-sm text-slate-900";
+document.getElementById("currPKR").className = "px-2.5 py-1 rounded-lg text-xs font-black text-slate-500";
+document.getElementById("calcSalary").value = 5000;
+document.getElementById("calcInflation").value = 3;
+runCalculator();
+});
+document.getElementById("copyScriptBtn").addEventListener("click", () => {
+copyText(document.getElementById("calcScript").textContent, "Counter-offer script copied! 📝");
+});
+// Modal
+document.getElementById("upsellBtn").addEventListener("click", () => document.getElementById("kitModal").classList.remove("hidden"));
+document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("kitModal").classList.add("hidden"));
+document.getElementById("modalDoneBtn")?.addEventListener("click", () => document.getElementById("kitModal").classList.add("hidden"));
+// Reset stats
+document.getElementById("resetStatsBtn").addEventListener("click", () => {
+stats = { roundsPlayed: 0, totalCorrect: 0, totalAnswered: 0, streak: 0, bestStreak: 0, lastDailyKey: "", dailyCompleted: {} };
+saveStats();
+showToast("Stats reset!");
+if (playType === "daily") startRound();
+});
+// Keyboard shortcuts
+window.addEventListener("keydown", (e) => {
+const gameVisible = !document.getElementById("viewGame").classList.contains("hidden");
+if (!gameVisible) return;
+if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+const feedbackVisible = !document.getElementById("feedbackPanel").classList.contains("hidden");
+const resultVisible = !document.getElementById("resultScreen").classList.contains("hidden");
+if (feedbackVisible && (e.key === "Enter" || e.key === " ")) {
+e.preventDefault();
+document.getElementById("nextBtn").click();
+} else if (!feedbackVisible && !resultVisible) {
+if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") handleGuess("red");
+if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") handleGuess("green");
+}
+});
+// Header LinkedIn Profile Modal Events
+document.getElementById("headerConnectBtn").addEventListener("click", () => {
+const prof = safeGetStorage(PROFILE_KEY, null);
+if (prof) {
+document.getElementById("modalNameInput").value = prof.name || "";
+document.getElementById("modalLinkedInInput").value = prof.linkedin || "";
+}
+document.getElementById("profileModal").classList.remove("hidden");
+});
+document.getElementById("closeProfileModalBtn").addEventListener("click", () => {
+document.getElementById("profileModal").classList.add("hidden");
+});
+document.getElementById("profileForm").addEventListener("submit", (e) => {
+e.preventDefault();
+const nameVal = document.getElementById("modalNameInput").value.trim();
+const liRaw = document.getElementById("modalLinkedInInput").value.trim();
+const cleanLi = sanitizeLinkedInUrl(liRaw);
+if (liRaw && !cleanLi) {
+showToast("Please enter a valid linkedin.com URL!");
+return;
+}
+safeSetStorage(PROFILE_KEY, { name: nameVal, linkedin: cleanLi });
+document.getElementById("playerNameInput").value = nameVal;
+document.getElementById("playerLinkedInInput").value = cleanLi;
+updateHeaderProfileUI();
+document.getElementById("profileModal").classList.add("hidden");
+showToast(`Connected as ${nameVal}!`);
+});
+// Boot
+syncLiveSheetIfConfigured();
+renderStats();
+startRound();
+runCalculator();
+</script>
+</body>
+</html>
