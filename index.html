@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Red Flag Green Flag — Daily Corporate Game</title>
-<meta name="description" content="Spot toxic HR and office messages in 5 quick scenarios. Play the free daily Red Flag Green Flag game and climb the leaderboard." />
+<meta name="description" content="Boss ka Friday 6:52 PM wala message: Red Flag ya Green Flag? 5 desi office scenarios, 60 seconds, daily leaderboard. Free to play, no sign-up." />
 <link rel="canonical" href="https://minhas1030.github.io/red-flag-green-flag/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Red Flag Green Flag" />
 <meta property="og:title" content="Red Flag Green Flag — Can you spot the toxic office message?" />
-<meta property="og:description" content="5 scenarios, 60 seconds, daily leaderboard. Play free and share your score." />
+<meta property="og:description" content="5 desi office messages. 60 seconds. Daily leaderboard. Kitne Red Flags pakar sakte ho?" />
 <meta property="og:url" content="https://minhas1030.github.io/red-flag-green-flag/" />
 <meta property="og:image" content="https://minhas1030.github.io/red-flag-green-flag/og.png" />
 <meta property="og:image:width" content="1200" />
@@ -101,6 +101,14 @@ box-shadow: 0 5px 0 #047857, 0 12px 24px -6px rgba(16, 185, 129, 0.45);
 transform: translateY(3px) scale(0.98) !important;
 box-shadow: 0 2px 0 #047857, 0 6px 12px -4px rgba(16, 185, 129, 0.4);
 }
+html, body { overflow-x: hidden; }
+input, select, textarea { font-size: 16px !important; }
+#scenarioText, #fbTranslation, #fbProMove { overflow-wrap: anywhere; }
+#toast { max-width: calc(100vw - 2rem); white-space: normal; text-align: center; }
+@media (max-width: 420px) {
+  #decisionButtons button { min-height: 56px; padding-left: .5rem; padding-right: .5rem; }
+  #channelBadge { max-width: 68%; white-space: normal; line-height: 1.25; }
+}
 .dot-live {
 animation: liveBlink 1.8s ease-in-out infinite;
 }
@@ -138,7 +146,7 @@ animation: liveBlink 1.8s ease-in-out infinite;
 <div class="min-w-0">
 <div class="flex items-center gap-1.5">
 <h1 class="text-sm sm:text-base font-black tracking-tight leading-tight truncate">
-<span class="text-rose-400">Red Flag</span> <span class="text-emerald-700">Green Flag</span>
+<span class="text-rose-400">Red Flag</span> <span class="text-emerald-400">Green Flag</span>
 </h1>
 </div>
 <p class="text-[11px] text-slate-400 font-medium leading-tight truncate" id="dailyLabel">Challenge #1 • Daily Office Game</p>
@@ -162,7 +170,7 @@ animation: liveBlink 1.8s ease-in-out infinite;
 🎮 Daily Game
 </button>
 <button id="tabBoard" type="button" class="flex-1 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
-🏅 Leaders
+🏅 Leaderboard
 </button>
 <button id="tabCalc" type="button" class="flex-1 py-2.5 text-xs sm:text-sm font-extrabold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
 💸 Salary
@@ -174,6 +182,17 @@ animation: liveBlink 1.8s ease-in-out infinite;
 </header>
 <main class="flex-1 max-w-xl w-full mx-auto px-4 py-4 sm:py-6 flex flex-col">
 <section id="viewGame" class="flex flex-col gap-3.5">
+<div id="heroHook" class="bg-[#FFFBF3] border border-orange-200/80 rounded-3xl px-5 py-4 shadow-sm text-center">
+<p class="text-[11px] font-black uppercase tracking-widest text-orange-700 mb-1"><span id="heroDaily">Daily Challenge</span> • Har roz naye 5 messages</p>
+<h2 class="text-xl sm:text-2xl font-black tracking-tight text-stone-900 leading-snug">Boss ka Friday 6:52 PM wala message…<br><span class="text-red-600">🚩 Red Flag</span> ya <span class="text-emerald-700">✅ Green Flag?</span></h2>
+<p class="text-sm text-stone-600 font-medium mt-1.5">5 desi office messages, takreeban 60 seconds. Score banao, leaderboard par naam lao, dost ko challenge karo.</p>
+<div class="flex flex-wrap justify-center gap-1.5 mt-3 text-[11px] font-extrabold">
+<span class="px-2.5 py-1 rounded-full bg-white border border-orange-200 text-stone-700">👆 Tap ya swipe karo</span>
+<span class="px-2.5 py-1 rounded-full bg-white border border-orange-200 text-stone-700">🏅 Daily leaderboard</span>
+<span class="px-2.5 py-1 rounded-full bg-white border border-orange-200 text-stone-700">🔥 Streak bachao</span>
+<span class="px-2.5 py-1 rounded-full bg-emerald-100 border border-emerald-200 text-emerald-800">Free • No sign-up</span>
+</div>
+</div>
 <div class="flex flex-wrap items-center justify-between gap-2 bg-white/90 backdrop-blur-sm p-2 rounded-2xl shadow-sm border border-slate-200/80">
 <div class="flex items-center bg-slate-100 rounded-xl p-1 flex-1 min-w-[195px]">
 <button id="modeDesi" type="button" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm transition">
@@ -308,6 +327,7 @@ Daily Challenge Complete
 <div id="resRankPill" class="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-stone-900 text-amber-300 text-sm px-5 py-2 font-black">
 🏅 Estimated Rank: #1 today
 </div>
+<p class="text-xs font-bold text-stone-500 mt-2.5">Dost ko challenge karo — uska score zyada hua to chai uski ☕</p>
 <div class="py-5 my-3 border-y border-orange-100 w-full max-w-sm">
 <div class="text-[11px] font-extrabold text-stone-500 uppercase tracking-wider mb-2" id="resGridHeader">Red Flag Green Flag #1 • 4/5</div>
 <div class="text-3xl tracking-widest mb-3" id="resEmojiGrid">🟩🟩🟥🟩🟩</div>
@@ -398,9 +418,12 @@ Open Salary Reality Check →
 </div>
 </div>
 <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm">
-<h3 class="text-sm font-black text-slate-900">Join HR Connect Pakistan Community</h3>
-<p class="text-xs text-slate-500 mt-1">Daily verified jobs, free HR tools & courses on WhatsApp.</p>
-<a href="https://chat.whatsapp.com/CnzB0Po6YUS1SqVuC2EncO" target="_blank" rel="noopener" class="mt-3 block text-center px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-black">Join WhatsApp Community Free</a>
+<h3 class="text-sm font-black text-slate-900">Game pasand aya? HR Connect Pakistan se jur jao</h3>
+<p class="text-xs text-slate-500 mt-1 leading-relaxed">WhatsApp community mein daily verified jobs, aur website par free HR tools, letter generators aur courses — sab free.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
+<a href="https://chat.whatsapp.com/CnzB0Po6YUS1SqVuC2EncO" target="_blank" rel="noopener" class="text-center px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-black">💬 WhatsApp Community Join Karo</a>
+<a href="https://hrconnectpakistan.online/" target="_blank" rel="noopener" class="text-center px-4 py-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-sm font-black">Free HR Tools Dekho →</a>
+</div>
 <p id="leadMsg" class="text-[11px] font-bold text-emerald-600 mt-2 hidden"></p>
 </div>
 </div>
@@ -410,7 +433,7 @@ Open Salary Reality Check →
 <div class="flex items-start justify-between gap-2 mb-4">
 <div>
 <h2 class="text-lg font-black text-slate-900">🏅 Corporate Survival Leaderboard</h2>
-<p class="text-xs text-slate-500 font-medium">Ranked by <strong>Score → Fastest Time → Streak</strong></p>
+<p class="text-xs text-slate-500 font-medium">Top par wohi jiska <strong>score zyada, time kam</strong> aur streak lambi. Aaj ka challenge khelo, naam upar lao.</p>
 </div>
 <span class="px-2.5 py-1 rounded-full text-[10px] font-black bg-sky-50 text-sky-700 border border-sky-200 shrink-0" id="boardModeBadge">Daily #29</span>
 </div>
@@ -520,8 +543,8 @@ Preview Kit
 </div>
 <div class="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-2xl p-4 border border-emerald-200 mb-4">
 <div class="flex items-center justify-between gap-2 mb-1">
-<h3 class="text-xs font-black text-emerald-900">⚡ Auto-Pilot Daily Engine: ON</h3>
-<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-200 text-emerald-900">Zero Maintenance</span>
+<h3 class="text-xs font-black text-emerald-900">📅 Har roz fresh challenge</h3>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-200 text-emerald-900">Daily</span>
 </div>
 <p class="text-[11px] text-emerald-800 font-medium leading-relaxed" id="autoPilotSummary">
 Curated scenarios + built-in infinite daily generator active. Every day brings a fresh mix automatically—no manual updates needed.
@@ -534,7 +557,9 @@ Reset Local Stats
 </section>
 </main>
 <footer class="max-w-xl w-full mx-auto px-4 pb-6 pt-2 text-center text-[11px] text-slate-400 font-semibold">
-Red Flag Green Flag • Made for corporate survivors • Created by <span class="text-slate-600">Awais Minhas</span> 🚩
+Red Flag Green Flag • Corporate survivors ke liye • Created by <span class="text-slate-600">Awais Minhas</span> 🚩<br>
+<a href="https://hrconnectpakistan.online/" target="_blank" rel="noopener" class="text-emerald-700 hover:text-emerald-800">HR Connect Pakistan — Free HR Tools</a> •
+<a href="https://chat.whatsapp.com/CnzB0Po6YUS1SqVuC2EncO" target="_blank" rel="noopener" class="text-emerald-700 hover:text-emerald-800">WhatsApp Community</a>
 </footer>
 <div id="profileModal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
 <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 card-enter">
@@ -572,14 +597,14 @@ Copied!
 <span class="text-[10px] font-black uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-1 rounded-full">Free HR Tools</span>
 <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">✕</button>
 </div>
-<h3 class="text-lg font-black text-slate-900 mb-1">Full Salary Negotiation Kit</h3>
+<h3 class="text-lg font-black text-slate-900 mb-1">Salary ka scene clear karo</h3>
 <p class="text-xs text-slate-600 leading-relaxed mb-4">
 Salary negotiation scripts, ATS CV maker aur free HR courses HR Connect Pakistan par milenge.
 </p>
 <div class="bg-slate-50 rounded-2xl p-3.5 text-xs text-slate-700 space-y-1.5 font-semibold mb-4 border border-slate-200">
-<div>✅ 10 Proven Salary Counter-Offer Emails</div>
-<div>✅ HR Expected-CTC Answer Cheat Sheet</div>
-<div>✅ ATS-Friendly Resume Action Verbs</div>
+<div>✅ Free salary &amp; tax calculators</div>
+<div>✅ Offer / experience letter generators</div>
+<div>✅ Free HR courses with certificates</div>
 </div>
 <a href="https://hrconnectpakistan.online/" target="_blank" rel="noopener" class="block text-center w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black">Open Free HR Tools →</a>
 </div>
@@ -767,6 +792,60 @@ answer: "red",
 translation: "Ghosting after 4 rounds AND asking for editable files = straight-up free idea harvesting.",
 proMove: "Always submit view-only PDFs or watermarked previews during unpaid interview tasks.",
 salaryDelta: -12, peaceDelta: -20
+},
+{
+channel: "📧 HR Email • Probation", channelType: "mail", avatar: "⏳",
+sender: "HR Department", context: "6th Month • Confirmation Pending",
+text: "\"Probation 3 months ka tha, lekin confirmation letter abhi process mein hai. Increment bhi confirmation ke baad hi discuss hoga.\"",
+answer: "red",
+translation: "6 mahine ho gaye, kaam full-time wala hai, lekin kagaz par abhi bhi 'probation' — confirmation latkana matlab benefits aur increment dono latkana.",
+proMove: "Email par politely poochho: 'Could you share the expected confirmation date and the criteria I still need to meet?' Jawab written mein lo.",
+salaryDelta: -16, peaceDelta: -14
+},
+{
+channel: "🗣️ Appraisal Meeting • Manager", channelType: "meet", avatar: "🎯",
+sender: "Line Manager", context: "January • Goal Setting",
+text: "\"Is saal ke targets aaj likh kar de raha hoon. December mein increment inhi numbers par hoga — beech mein surprise nahi hoga.\"",
+answer: "green",
+translation: "Targets pehle din written mein mil jayein to December mein 'performance issue tha' wala drama nahi chalta.",
+proMove: "Har month apni wins ki chhoti si list bana kar rakho, appraisal mein wahi list tumhari sab se bari taqat hogi.",
+salaryDelta: 16, peaceDelta: 14
+},
+{
+channel: "🧾 Salary Slip • Accounts", channelType: "mail", avatar: "❓",
+sender: "Accounts Department", context: "Payday • Deduction Query",
+text: "\"Salary slip mein PKR 4,500 'misc deduction' hai. Accounts se poochha to jawab mila: sir se poochh lein, humein nahi pata.\"",
+answer: "red",
+translation: "Paisa kat jaye aur koi bata bhi na sake ke kyun — yeh accounts ka nahi, respect ka masla hai.",
+proMove: "Query email par bhejo taake record rahe: 'Please share the breakup of this deduction.' Written jawab hi asal jawab hota hai.",
+salaryDelta: -18, peaceDelta: -16
+},
+{
+channel: "🗣️ Team Meeting • Boss", channelType: "meet", avatar: "👏",
+sender: "Department Head", context: "Monthly Review • Full Team",
+text: "\"Yeh report Ahmed ne banayi hai aur client ko isi ki wajah se deal mili. Ahmed, khud present karo apna kaam.\"",
+answer: "green",
+translation: "Boss jo credit sab ke samne asli bande ko de, uske neeche kaam karna asaan ho jata hai.",
+proMove: "Aisi recognition ko apni wins list mein date ke sath note karo — promotion case mein kaam ayegi.",
+salaryDelta: 12, peaceDelta: 18
+},
+{
+channel: "💬 WhatsApp • Chand Raat 9:40 PM", channelType: "wa", avatar: "🌙",
+sender: "Manager (Direct DM)", context: "Eid Holidays Start",
+text: "\"Eid ki chhuttiyan theek hain, bas kal subah tak ek chhoti si report bhej dena. Phir aram se Eid manana.\"",
+answer: "red",
+translation: "Chand raat ko 'chhoti si report' matlab Eid ka pehla din laptop ke samne. Chhutti jo chhutti na ho, woh chhutti nahi hoti.",
+proMove: "Reply: 'Report Eid ke baad pehle working day subah mil jayegi, agar client emergency hai to bata dein.' Boundary pehle din se banti hai.",
+salaryDelta: -6, peaceDelta: -20
+},
+{
+channel: "📧 Interview Invite • HR", channelType: "mail", avatar: "📋",
+sender: "Talent Acquisition", context: "First Interview • Details Shared",
+text: "\"Interview kal 11 baje hai, 45 minute lagega. Salary band PKR 120K–150K hai aur process ke 2 rounds hain — dono ki dates ye rahi.\"",
+answer: "green",
+translation: "Time, salary band, rounds — sab pehle bata diya. Candidate ka waqt respect karne wali company employees ka bhi karti hai.",
+proMove: "Band ke upper hisse ke liye apne 2 measurable results tayyar rakho aur interview mein numbers se baat karo.",
+salaryDelta: 16, peaceDelta: 12
 }
 ],
 global: [
@@ -1260,13 +1339,20 @@ let entries = getAllBoardEntries();
 if (boardFilter !== "all") entries = entries.filter(e => e.mode === boardFilter);
 entries = sortBoard(entries);
 if (!entries.length) {
-list.innerHTML = `<div class="text-center text-xs text-slate-500 py-8 font-medium">No entries yet — finish a round to claim #1!</div>`;
+list.innerHTML = `<div class="text-center py-8 px-4">
+<div class="text-4xl mb-2">🏆</div>
+<p class="text-sm font-black text-slate-900">Leaderboard khaali hai — #1 ki kursi tumhari ho sakti hai</p>
+<p class="text-xs text-slate-500 font-medium mt-1 mb-4">Aaj ka Daily Challenge khelo, score save karo, naam sab se upar lao.</p>
+<button type="button" onclick="switchTab('game')" class="px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-black btn-press">▶️ Aaj ka Challenge Khelo</button>
+</div>`;
 return;
 }
 list.innerHTML = entries.map((e, idx) => {
 const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
 const isMe = !e.isSample;
-const rowBg = isMe
+const rowBg = idx === 0
+? "bg-amber-50 border-amber-300 shadow-sm"
+: isMe
 ? "bg-sky-50 border-sky-300 shadow-sm"
 : "bg-slate-50 border-slate-200";
 const modeTag = e.mode === "desi" ? "🇵🇰 Desi" : "🌍 Global";
@@ -1546,13 +1632,15 @@ roundTimeSec = 0;
 const el = document.getElementById("timerPill");
 if (el) el.textContent = "⏱️ 0.0s";
 }
-document.getElementById("dailyLabel").textContent = `Challenge #${dailyNum} • Corporate Survival`;
+document.getElementById("dailyLabel").textContent = `Daily Challenge #${dailyNum} • Corporate Survival`;
+const heroDailyEl = document.getElementById("heroDaily");
+if (heroDailyEl) heroDailyEl.textContent = `Daily Challenge #${dailyNum}`;
 function getArchetype(s) {
-if (s === 5) return { title: "Future CEO / HR Whisperer", sub: "You spot toxic emails before the sender even hits Send.", emoji: "👑" };
-if (s === 4) return { title: "Senior Corporate Survivor", sub: "Sharp instincts. You definitely read your offer letter twice.", emoji: "🛡️" };
-if (s === 3) return { title: "Certified Corporate Majdoor", sub: "You survive meetings—just dodge Friday 6:55 PM calls.", emoji: "☕" };
-if (s === 2) return { title: "Pizza Party Victim", sub: "Wait... did you just accept a 5% hike with a smile?", emoji: "🍕" };
-return { title: "Corporate Intern", sub: "HR can still trap you with a 'we are family' line.", emoji: "🫠" };
+if (s === 5) return { title: "Future CEO / HR Whisperer", sub: "Toxic email tumhein send hone se pehle nazar aa jata hai.", emoji: "👑" };
+if (s === 4) return { title: "Senior Corporate Survivor", sub: "Offer letter tum do dafa parhte ho — isi liye bach jate ho.", emoji: "🛡️" };
+if (s === 3) return { title: "Certified Corporate Majdoor", sub: "Meetings survive kar lete ho, bas Friday wali call se bacho.", emoji: "☕" };
+if (s === 2) return { title: "Pizza Party Victim", sub: "Ruko… 5% increment par smile karke haan to nahi kar di?", emoji: "🍕" };
+return { title: "Corporate Intern", sub: "'Hum family hain' wali line par abhi bhi phans sakte ho.", emoji: "🫠" };
 }
 function getChannelBadgeClass(type) {
 if (type === "wa") return "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200/80";
@@ -1599,6 +1687,8 @@ locked = false;
 resetSpeedTimer();
 document.getElementById("resultScreen").classList.add("hidden");
 document.getElementById("resultScreen").classList.remove("flex");
+const heroEl = document.getElementById("heroHook");
+if (heroEl) heroEl.classList.remove("hidden");
 document.getElementById("playArea").classList.remove("hidden");
 document.getElementById("hudBar").classList.remove("hidden");
 renderCurrentScenario();
@@ -1694,6 +1784,8 @@ startSpeedTimer();
 function handleGuess(choice) {
 if (locked) return;
 locked = true;
+const heroEl = document.getElementById("heroHook");
+if (heroEl) heroEl.classList.add("hidden");
 pauseSpeedTimer();
 const item = roundQueue[currentIndex];
 const isCorrect = choice === item.answer;
@@ -1728,12 +1820,12 @@ const badge = document.getElementById("fbBadge");
 if (isCorrect) {
 panel.className = "rounded-3xl p-5 border-2 border-emerald-300 bg-emerald-50 shadow-lg card-enter";
 document.getElementById("fbIcon").textContent = combo >= 3 ? "🔥" : "🎯";
-document.getElementById("fbTitle").textContent = combo >= 3 ? "Unstoppable!" : "Spot On!";
+document.getElementById("fbTitle").textContent = combo >= 3 ? "Rukna mushkil hai! 🔥" : "Bilkul sahi pakra!";
 badge.className = "text-[11px] font-black px-2.5 py-1 rounded-full bg-emerald-200 text-emerald-900 shrink-0";
 } else {
 panel.className = "rounded-3xl p-5 border-2 border-red-300 bg-red-50 shadow-lg card-enter";
 document.getElementById("fbIcon").textContent = "😬";
-document.getElementById("fbTitle").textContent = "HR Fooled You!";
+document.getElementById("fbTitle").textContent = "HR ne phasa liya 😬";
 badge.className = "text-[11px] font-black px-2.5 py-1 rounded-full bg-red-200 text-red-900 shrink-0";
 }
 badge.textContent = item.answer === "red" ? "🚩 Actually Red Flag" : "✅ Actually Green Flag";
@@ -1769,6 +1861,8 @@ saveStats();
 showResultScreen(false);
 }
 function showResultScreen(isReplayView) {
+const heroEl = document.getElementById("heroHook");
+if (heroEl) heroEl.classList.add("hidden");
 document.getElementById("playArea").classList.add("hidden");
 document.getElementById("hudBar").classList.add("hidden");
 const res = document.getElementById("resultScreen");
@@ -1819,7 +1913,7 @@ const modeName = mode === "desi" ? "Desi Office" : "Global Corp";
 const pName = getPlayerName();
 const nameLine = pName ? `Player: ${pName}\n` : "";
 if (platform === "linkedin") {
-return `🚩 Red Flag Green Flag #${dailyNum} (${modeName})\n\n${nameLine}Score: ${score}/5 | Time: ${Number(roundTimeSec).toFixed(1)}s | Rank: ${arch.title}\n${grid}\n🔥 Streak: ${stats.streak} | 💰 Salary: ${salaryMeter}% | 🧠 Peace: ${peaceMeter}%\n\nHow fast can you spot toxic HR & office messages? Drop your score below 👇\n\n▶️ Play the challenge: https://minhas1030.github.io/red-flag-green-flag/\n\n#CorporateLife #HR #CareerGrowth #WorkplaceCulture #RedFlagGreenFlag`;
+return `🚩 Boss ka Friday wala message — Red Flag ya Green Flag?\n\nRed Flag Green Flag #${dailyNum} (${modeName})\n${nameLine}Mera score: ${score}/5 | Time: ${Number(roundTimeSec).toFixed(1)}s | Rank: ${arch.title}\n${grid}\n🔥 Streak: ${stats.streak} | 💰 Salary: ${salaryMeter}% | 🧠 Peace: ${peaceMeter}%\n\n5 desi office messages, 60 seconds. Tum kitne Red Flags pakar sakte ho? Score comment mein batao 👇\n\n▶️ Khelo yahan: https://minhas1030.github.io/red-flag-green-flag/\n\n#CorporateLife #HR #CareerGrowth #WorkplaceCulture #RedFlagGreenFlag`;
 }
 return `🚩 Red Flag Green Flag #${dailyNum} (${modeName})\n${pName ? pName + " scored" : "I scored"} ${score}/5 — "${arch.title}"!\n${grid}\n🔥 Streak: ${stats.streak} | Can you beat my score?\nhttps://minhas1030.github.io/red-flag-green-flag/`;
 }
@@ -1840,26 +1934,26 @@ canvas.width = W; canvas.height = H;
 const ctx = canvas.getContext("2d");
 // Background gradient
 const bg = ctx.createLinearGradient(0, 0, W, H);
-bg.addColorStop(0, "#020617");
-bg.addColorStop(0.55, "#0F172A");
-bg.addColorStop(1, "#1E1B4B");
+bg.addColorStop(0, "#FFFBF3");
+bg.addColorStop(0.55, "#FFF7E8");
+bg.addColorStop(1, "#FEF3E2");
 ctx.fillStyle = bg;
 ctx.fillRect(0, 0, W, H);
 // Decorative glow circles
 const g1 = ctx.createRadialGradient(900, 180, 20, 900, 180, 320);
-g1.addColorStop(0, "rgba(239,68,68,0.28)");
+g1.addColorStop(0, "rgba(239,68,68,0.14)");
 g1.addColorStop(1, "rgba(239,68,68,0)");
 ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
 const g2 = ctx.createRadialGradient(180, 920, 20, 180, 920, 340);
-g2.addColorStop(0, "rgba(16,185,129,0.25)");
+g2.addColorStop(0, "rgba(16,185,129,0.14)");
 g2.addColorStop(1, "rgba(16,185,129,0)");
 ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
 // Outer Card
 roundRect(ctx, 70, 70, W - 140, H - 140, 48);
-ctx.fillStyle = "rgba(255,255,255,0.06)";
+ctx.fillStyle = "rgba(255,255,255,0.75)";
 ctx.fill();
 ctx.lineWidth = 2;
-ctx.strokeStyle = "rgba(255,255,255,0.16)";
+ctx.strokeStyle = "rgba(217,180,140,0.55)";
 ctx.stroke();
 // Split Red/Green Flag Brand Logo on PNG
 const logoS = 76, lx = W / 2 - logoS / 2, ly = 102;
@@ -1876,21 +1970,21 @@ ctx.beginPath(); ctx.moveTo(lx + 46, ly + 37); ctx.lineTo(lx + 62, ly + 43); ctx
 ctx.restore();
 // Header
 const modeName = mode === "desi" ? "DESI OFFICE EDITION" : "GLOBAL CORP EDITION";
-ctx.fillStyle = "#F59E0B";
+ctx.fillStyle = "#C2410C";
 ctx.font = "800 28px Inter, system-ui, sans-serif";
 ctx.textAlign = "center";
 ctx.fillText(`RED FLAG GREEN FLAG  •  DAILY #${dailyNum}`, W / 2, 215);
-ctx.fillStyle = "#94A3B8";
+ctx.fillStyle = "#78716C";
 ctx.font = "700 22px Inter, system-ui, sans-serif";
 ctx.fillText(modeName, W / 2, 250);
 // Emoji + Rank
 const arch = getArchetype(score);
 ctx.font = "120px system-ui, sans-serif";
 ctx.fillText(arch.emoji, W / 2, 360);
-ctx.fillStyle = "#FFFFFF";
+ctx.fillStyle = "#1C1917";
 ctx.font = "900 56px Inter, system-ui, sans-serif";
 ctx.fillText(arch.title, W / 2, 445);
-ctx.fillStyle = "#CBD5E1";
+ctx.fillStyle = "#57534E";
 ctx.font = "500 28px Inter, system-ui, sans-serif";
 ctx.fillText(`Score: ${score} / 5   •   Time: ${Number(roundTimeSec).toFixed(1)}s   •   Streak: ${stats.streak}`, W / 2, 505);
 // Draw crisp square emoji-style grid blocks
@@ -1909,24 +2003,27 @@ startX += boxSize + gap;
 });
 // Meters panel
 roundRect(ctx, 160, 720, W - 320, 150, 28);
-ctx.fillStyle = "rgba(15,23,42,0.72)";
+ctx.fillStyle = "rgba(255,255,255,0.9)";
 ctx.fill();
-ctx.strokeStyle = "rgba(255,255,255,0.12)";
+ctx.strokeStyle = "rgba(217,180,140,0.5)";
 ctx.stroke();
 ctx.textAlign = "center";
-ctx.fillStyle = "#94A3B8"; ctx.font = "700 22px Inter, system-ui, sans-serif";
+ctx.fillStyle = "#78716C"; ctx.font = "700 22px Inter, system-ui, sans-serif";
 ctx.fillText("SALARY VALUE", 340, 775);
-ctx.fillStyle = "#34D399"; ctx.font = "900 50px Inter, system-ui, sans-serif";
+ctx.fillStyle = "#047857"; ctx.font = "900 50px Inter, system-ui, sans-serif";
 ctx.fillText(`${salaryMeter}%`, 340, 835);
-ctx.fillStyle = "#94A3B8"; ctx.font = "700 22px Inter, system-ui, sans-serif";
+ctx.fillStyle = "#78716C"; ctx.font = "700 22px Inter, system-ui, sans-serif";
 ctx.fillText("MENTAL PEACE", 740, 775);
-ctx.fillStyle = "#38BDF8"; ctx.font = "900 50px Inter, system-ui, sans-serif";
+ctx.fillStyle = "#0F766E"; ctx.font = "900 50px Inter, system-ui, sans-serif";
 ctx.fillText(`${peaceMeter}%`, 740, 835);
 // Footer branding + optional player name
 const pName = getPlayerName();
-ctx.fillStyle = pName ? "#F8FAFC" : "#94A3B8";
+ctx.fillStyle = pName ? "#1C1917" : "#78716C";
 ctx.font = "800 26px Inter, system-ui, sans-serif";
-ctx.fillText(pName ? `Played by ${pName}  •  Red Flag Green Flag` : "Can you spot Red Flags vs Green Flags? Play Now", W / 2, 955);
+ctx.fillText(pName ? `Played by ${pName}  •  Red Flag Green Flag` : "Tum kitne Red Flags pakar sakte ho?", W / 2, 940);
+ctx.fillStyle = "#C2410C";
+ctx.font = "800 24px Inter, system-ui, sans-serif";
+ctx.fillText("minhas1030.github.io/red-flag-green-flag", W / 2, 982);
 return canvas;
 }
 function downloadScorecardPNG() {
